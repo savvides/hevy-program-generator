@@ -53,7 +53,7 @@ cd hevy-program-generator
 ```
 
 - *(Optional — for Hevy sync or workout history)* Set up `HEVY_API_KEY` (offline QA, program synthesis, and cached citation checks work with no API keys):
-  1. **Requires Hevy Pro.** Open [`https://hevy.com/settings?developer`](https://hevy.com/settings?developer) in a web browser (not the mobile app), sign in, and click **Generate API Key**.
+  1. **Requires Hevy Pro** *(don't have it yet? [Sign up for Hevy][hevy-affiliate] — affiliate link; see [disclosure](#support-this-project--affiliate-disclosure))*. Open [`https://hevy.com/settings?developer`](https://hevy.com/settings?developer) in a web browser (not the mobile app), sign in, and click **Generate API Key**.
   2. Run `python3 scripts/setup_hevy.py` to save and verify your key in `.env` (or copy `.env.example` to `.env`, set `HEVY_API_KEY=...`, and run `python3 scripts/setup_hevy.py --check`).
   3. `.env` is gitignored and never committed. *(For live literature queries, you can also add `CONSENSUS_API_KEY` to `.env`.)*
 - *(Optional — recommended before committing)* Install the pre-commit privacy hook to block accidental commits of workout logs, custom programs, or secrets:
@@ -357,6 +357,16 @@ Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 
 ---
 
+## Support This Project & Affiliate Disclosure
+
+`hevy-program-generator` is free and open-source. All offline features — program synthesis, the 9 QA gates, session-time estimation, and the local Consensus citation cache — work without a Hevy Pro subscription.
+
+If you plan to upgrade to Hevy Pro for API routine sync and workout-history pulls, you can support this project by signing up through my [Hevy affiliate link][hevy-affiliate]. If you subscribe through that link, I may earn a commission at no extra cost to you.
+
+*`hevy-program-generator` is an independent open-source project and is not officially affiliated with or endorsed by Hevy.*
+
+---
+
 ## Disclaimer
 
 This software is provided for educational and training-planning purposes only. It is not medical advice, physical therapy, or clinical clearance, and automated QA checks do not establish individual physiological safety or optimal programming.
@@ -367,3 +377,5 @@ This software is provided for educational and training-planning purposes only. I
 
 - Repository source code and original documentation are licensed under the [MIT License](LICENSE) (`Copyright (c) 2026 Philippos Savvides`).
 - Built-in exercise catalog entries in [`data/exercise_templates.json`](data/exercise_templates.json) and bibliographic records in [`data/consensus_cache.json`](data/consensus_cache.json) support local validation; optional cloud integrations use the [Hevy API](https://api.hevyapp.com/docs/) and [Consensus Academic API](https://consensus.app) under their respective terms of service and do not redistribute verbatim third-party paper abstracts or takeaways.
+
+[hevy-affiliate]: https://www.joinhevy.com/3Z4JDBZ/2CTPL/
