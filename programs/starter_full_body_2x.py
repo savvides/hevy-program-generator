@@ -6,15 +6,27 @@ before high-intensity cardio intervals.
 """
 
 PROGRAM_METADATA = {
-    "general_notes": "The exact exercises, sets, reps, RPE, warmup ramps, rests and cardio doses are coaching choices. Grgic 2022 supports non-failure training; accessories need not reach failure. Currier 2026 concerns healthy-adult resistance training, not exercise-specific injury protection. The 48-hour buffer is a scheduling choice, not a recovery guarantee. Age and reported sex remain unknown unless supplied as explicit metadata; titles do not establish physiology. Joint and life-stage labels do not establish clinical clearance.",
+    "writing_standard": "ASD-STE100",
+    "general_notes": (
+        "BLUF: Exact exercises, sets, reps, RPE, warmups, rests, and cardio doses are coaching choices.\n"
+        "Grgic et al. 2022 supports non-failure training.\n"
+        "Accessories do not need failure.\n"
+        "Currier et al. 2026 covers healthy-adult resistance training, not exercise-specific injury protection.\n"
+        "The 48-hour buffer is a planning choice, not a recovery guarantee.\n\n"
+        "BLUF: Program labels do not establish clinical clearance or individual physiology.\n"
+        "Age and reported sex stay unknown unless you supply explicit metadata.\n"
+        "Titles and joint labels do not clear you for any exercise."
+    ),
     "title": "Full-Body 2x — Strength + Polarized Cardio",
     "version": "1.0.0",
     "target_demographic": "Longevity & Master Lifters (40+)",
     "session_time_cap_minutes": 60,
     "min_recovery_buffer_hours": 48,
     "description": (
-        "Two full-body strength sessions (Tuesday/Sunday) combined with "
-        "polarized cycling cardio (Friday VO2 Max 5x3 + Mon/Wed/Sat Zone 2)."
+        "BLUF: Do two full-body strength sessions and four cycling sessions each week.\n"
+        "Lift on Tuesday and Sunday.\n"
+        "Ride Zone 2 on Monday, Wednesday, and Saturday.\n"
+        "Do VO2 Max 5x3 intervals on Friday."
     ),
 }
 
@@ -23,11 +35,13 @@ ROUTINES = [
         "name": "Full-Body A — Squat / Bench / Pull",
         "day_key": "Tuesday",
         "notes": (
-            ("Doses below are coaching choices. Accessory RPE is a ceiling; failure is not necessary.\n"
-            "Squat: 1 top set of 3 @ RPE 8, 2 back-off 5s @ 90%.\n"
-            "Bench: 1 top set of 3 @ RPE 8, 2 back-off 5s @ 90%.\n"
-            "Pull-Up: 3x6 @ RPE 8.\n"
-            "Hip Abduction & Palloff: 0-1 RIR.")
+            "BLUF: Keep heavy lifts at RPE 8; failure is optional on accessories.\n"
+            "All doses below are coaching choices.\n"
+            "Squat: do 1 top set of 3 at RPE 8, then 2 back-off sets of 5 at 90%.\n"
+            "Bench: do 1 top set of 3 at RPE 8, then 2 back-off sets of 5 at 90%.\n"
+            "Pull-Up: do 3 x 6 at RPE 8.\n"
+            "Hip Abduction and Pallof: stop at 0-1 RIR.\n"
+            "Failure is optional."
         ),
         "exercises": [
             {
@@ -91,12 +105,13 @@ ROUTINES = [
         "name": "Full-Body B — Hinge / Press / Unilateral / Row",
         "day_key": "Sunday",
         "notes": (
-            ("Doses below are coaching choices. Accessory RPE is a ceiling; failure is not necessary.\n"
-            "Trap Bar Deadlift: 1 top set of 3 @ RPE 8, 2 back-off 5s @ 90%.\n"
-            "Overhead Press: 3x5 @ RPE 8.\n"
-            "Dumbbell Step Up: 3x8/side @ RPE 8.\n"
-            "Seated Cable Row: 3x10-12 @ RPE 8.\n"
-            "Face Pull: 3x15-20 at RPE 10 maximum; failure is optional.")
+            "BLUF: Keep heavy lifts at RPE 8; failure is optional on accessories.\n"
+            "All doses below are coaching choices.\n"
+            "Trap Bar Deadlift: do 1 top set of 3 at RPE 8, then 2 back-off sets of 5 at 90%.\n"
+            "Overhead Press: do 3 x 5 at RPE 8.\n"
+            "Dumbbell Step Up: do 3 x 8 per side at RPE 8.\n"
+            "Seated Cable Row: do 3 x 10-12 at RPE 8.\n"
+            "Face Pull: stop at RPE 10 maximum; failure is optional."
         ),
         "exercises": [
             {
@@ -126,7 +141,7 @@ ROUTINES = [
                 "compound": True,
                 "warmup_reps": [5, 5, 3],
                 "work_sets": 3,
-                "reps": "8",
+                "reps": "8 per side",
                 "rpe": 8,
                 "rest_seconds": 105,
                 "muscle_groups": ["quads", "glutes"],
@@ -164,6 +179,7 @@ CARDIO_SCHEDULE = [
         "modality": "Stationary Bike",
         "type": "Zone 2",
         "duration_minutes": 60,
+        "notes": "BLUF: Ride at an easy conversational pace for 60 minutes.",
         "evidence_citation": "Seiler 2010 (endurance-athlete intensity context; this easy dose is a coaching choice, not proven recovery)",
     },
     {
@@ -171,6 +187,7 @@ CARDIO_SCHEDULE = [
         "modality": "Stationary Bike",
         "type": "Zone 2",
         "duration_minutes": 45,
+        "notes": "BLUF: Ride at an easy conversational pace for 45 minutes.",
         "evidence_citation": "Seiler 2010 (endurance-athlete intensity context; this easy dose is a coaching choice, not proven recovery)",
     },
     {
@@ -178,6 +195,10 @@ CARDIO_SCHEDULE = [
         "modality": "Stationary Bike",
         "type": "VO2 Max 5x3",
         "duration_minutes": 40,
+        "notes": (
+            "BLUF: Do five 3-minute hard intervals with easy recovery between intervals.\n"
+            "Include warmup and cooldown inside the 40-minute session."
+        ),
         "evidence_citation": "Milanović et al. 2015, Schumann et al. 2021",
     },
     {
@@ -185,6 +206,7 @@ CARDIO_SCHEDULE = [
         "modality": "Stationary Bike",
         "type": "Zone 2",
         "duration_minutes": 45,
+        "notes": "BLUF: Ride at an easy conversational pace for 45 minutes.",
         "evidence_citation": "Seiler 2010 (endurance-athlete intensity context; this easy dose is a coaching choice, not proven recovery)",
     },
 ]

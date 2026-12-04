@@ -5,7 +5,7 @@ is the primary research corpus for the topics it covers. Corrected identities an
 [`data/evidence_authority.json`](../data/evidence_authority.json).
 The index distinguishes metadata checks, original abstracts and selected full-text
 sections. This is a targeted evidence update, not a systematic appraisal of all
-100 papers. Exported takeaways, citation counts and journal quartiles do not
+103 papers. Exported takeaways, citation counts and journal quartiles do not
 establish a claim's validity.
 
 Research findings inform decisions. Exact program settings remain coaching

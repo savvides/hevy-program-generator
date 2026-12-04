@@ -5,7 +5,7 @@ This document describes the architecture, accounting models, reconcile algorithm
 The [November 2, 2026 review](research/2026-11-02-consensus-review.md) and current
 [exercise](evidence_base.md) and [nutrition](nutrition_evidence_base.md) documents
 lead scientific interpretation. Historical specifications, guides and cache summaries
-do not override them. The preserved CSV and authority manifest identify source
+do not override them. The authority manifest and review index identify source
 membership; original papers qualify their exported takeaways.
 
 ---
@@ -15,7 +15,7 @@ membership; original papers qualify their exported takeaways.
 `hevy-program-generator` uses four software and evidence-review principles:
 
 1. **Training Program as Executable Code:** Rather than maintaining workout routines as manual app entries or disconnected text documents, training programs are declared as typed Python modules. They are subject to automated static analysis, deterministic compiler QA gates, and version-controlled sync.
-2. **Dated evidence authority:** The selected October corpus leads covered topics. The two evidence documents distinguish findings, population limits and coaching choices. Only manifest-listed supplements can ground program citations; a background cache hit or nutrition-document mention does not grant that role.
+2. **Dated evidence authority:** The selected November 2, 2026 corpus leads covered topics. The two evidence documents distinguish findings, population limits and coaching choices. Only manifest-listed supplements can ground program citations; a background cache hit or nutrition-document mention does not grant that role.
 3. **Latent-Deterministic Split:** Large Language Models (LLMs) excel at empathetic user elicitation, creative exercise variation, and personalized meal planning (latent space). However, LLMs are prone to arithmetic drift and physiological hallucination. Pure-Python gates verify volume accounting, configured spacing, estimated duration and source identity. They cannot verify physiological recovery, scientific validity, individual suitability or nutritional adequacy.
 4. **Zero External Dependencies:** The entire engine runs on 100% Python 3 standard library modules (`urllib`, `json`, `dataclasses`, `argparse`, `math`, `pathlib`, `unittest`). No `pip install`, virtual environment management, or external package vulnerabilities.
 
@@ -33,6 +33,7 @@ graph TD
     subgraph "2. Program Definitions"
         P1["programs/starter_full_body_2x.py"]
         P2["programs/upper_lower_4x.py"]
+        P2b["programs/three_day_split_3x.py"]
         P3["programs/program.py (User Private)"]
     end
 
@@ -40,19 +41,25 @@ graph TD
         Loader["scripts/program_loader.py"]
         P1 --> Loader
         P2 --> Loader
+        P2b --> Loader
         P3 --> Loader
     end
 
     subgraph "4. Deterministic Pre-Flight QA Gatekeeper (qa_program.py)"
-        Loader --> Gate1["Catalog & Structural Integrity<br/>(test_build_routines.py)"]
-        Loader --> Gate2["Volume & Frequency Landmarks<br/>(eval_program_volume.py)"]
-        Loader --> Gate3["Recovery & Spacing Kinetics<br/>(eval_recovery_interference.py)"]
-        Loader --> Gate4["Session Duration Physics<br/>(estimate_session_time.py)"]
-        EB -.-> Gate1 & Gate2 & Gate3 & Gate4
+        Loader --> Gate1["1. Catalog & Structure<br/>(test_build_routines.py)"]
+        Loader --> Gate2["2. Session Duration Cap<br/>(estimate_session_time.py)"]
+        Loader --> Gate3["3. Volume & Frequency<br/>(eval_program_volume.py)"]
+        Loader --> Gate4["4. Spacing & Cardio<br/>(eval_recovery_interference.py)"]
+        Loader --> Gate5["5. Heavy-Lift RPE Ceiling<br/>(qa_program.py)"]
+        Loader --> Gate6["6. Citation Grounding<br/>(eval_evidence_grounding.py)"]
+        Loader --> Gate7["7. Cache Schema Integrity<br/>(check_cache_schema.py)"]
+        Loader --> Gate8["8. Import & CLI Health<br/>(check_import_health.py)"]
+        Loader --> Gate9["9. Writing Standard (opt-in)<br/>(check_writing_standard.py)"]
+        EB -.-> Gate1 & Gate2 & Gate3 & Gate4 & Gate5 & Gate6
     end
 
     subgraph "5. Hevy Cloud Sync (build_routines.py)"
-        Gate1 & Gate2 & Gate3 & Gate4 -->|All Gates Green| SyncEngine["Idempotent Reconcile Engine"]
+        Gate1 & Gate2 & Gate3 & Gate4 & Gate5 & Gate6 & Gate7 & Gate8 & Gate9 -->|All Gates Green| SyncEngine["Idempotent Reconcile Engine"]
         Cache[("data/exercise_templates.json<br/>(30-day TTL Cache)")] --> SyncEngine
         SyncEngine -->|REST API (PUT / POST)| HevyAPI["Hevy Cloud API<br/>(api.hevyapp.com/v1)"]
     end
@@ -101,8 +108,8 @@ ROUTINES: list[dict[str, Any]] = [
         "exercises": [
             {
                 "name": str,                   # Exact or fuzzy Hevy catalog name
-                "compound": bool,              # True for multi-joint, False for isolation
-                "warmup_reps": list[int]|None, # [5, 5, 3] for compounds, None for isolations
+                "compound": bool,              # True for heavy strength-slot policy, False otherwise
+                "warmup_reps": list[int]|None, # [5, 5, 3] for heavy slots, None otherwise
                 "work_sets": int,              # Positive integer set count
                 "reps": str|int,               # e.g., "3-5" or 5 or "10-12"
                 "rpe": float|int,              # Proximity to failure (<= 8.0 for compounds)
@@ -171,8 +178,7 @@ $$V_{\text{weighted}}(m) = V_{\text{direct}}(m) + 0.5 \sum_{e \in \text{Secondar
 #### Repository screening bounds
 
 Currier 2026 and Pelland 2026 inform broad adult dose discussions, not individual
-MEV/MRV. The bounds below are retained coaching screens, including for the active
-aerobic-primary plan. The 0.5 secondary-set weight is bookkeeping; catalog muscle
+MEV/MRV. The bounds below are retained coaching screens. The 0.5 secondary-set weight is bookkeeping; catalog muscle
 assignments and population transfer remain limitations.
 
 - **Configured weekly floor:**
@@ -243,26 +249,28 @@ $$T_{\text{session}} = \sum_{g \in G} \left( T_{\text{setup}}(g) + T_{\text{warm
    $$T_{\text{setup}}(g) = \sum_{e \in g} \begin{cases} 90\text{ s} & \text{if } e \text{ is compound (rack/bar/plates)} \\ 40\text{ s} & \text{if } e \text{ is isolation (dumbbells/cable/machine)} \end{cases}$$
 
 2. **Warm-up Duration:**
-   $$T_{\text{warmups}}(g) = \sum_{e \in g} |N_{\text{warmup}}(e)| \times 75\text{ s}$$
-   *(75 s accounts for plate loading, collar clamping, execution, and brief breath).*
+   $$T_{\text{warmups}}(g) = \sum_{e \in g} \left( |N_{\text{warmup}}(e)| \times 75\text{ s} + \mathbb{I}[\text{sides}(e)=2] \cdot 3\text{ s} \sum N_{\text{warmup}}(e) \right)$$
+   *(75 s accounts for plate loading, collar clamping, execution, and brief breath; unilateral exercises add 3 s per warmup rep for the second side without doubling rest).*
 
 3. **Solo Work Set Duration ($|g| = 1$):**
-   $$T_{\text{work}}(g) = \sum_{s=1}^{N_{\text{work}}} \left( T_{\text{exec}}(e) + T_{\text{rest}}(e) + T_{\text{overrun}} \right)$$
-   where $T_{\text{exec}} = 45\text{ s}$ for compound, $30\text{ s}$ for isolation, and $T_{\text{overrun}} = 25\text{ s}$ (app logging + timer creep).
+   Rest occurs between sets only ($N_{\text{work}} - 1$ intervals), not after the final set before the next station setup, while `REST_OVERRUN` applies to every work set:
+   $$T_{\text{work}}(g) = \sum_{s=1}^{N_{\text{work}}} \left( T_{\text{exec}}(e, s) + T_{\text{overrun}} \right) + (N_{\text{work}} - 1) \cdot T_{\text{rest}}(e)$$
+   where $T_{\text{exec}}(e, s) = 3\text{ s} \times \text{reps}_{\max}(s) \times \text{sides}(s)$ (or $\text{duration\_seconds}(s) \times \text{sides}(s)$ for timed sets), floored at `EXEC_COMPOUND` ($45\text{ s}$) when `compound` is `True`, and $T_{\text{overrun}} = 25\text{ s}$ (app logging + timer creep).
 
 4. **Superset Work Set Duration ($|g| > 1$):**
-   For a superset group with $R = \max_{e \in g} N_{\text{work}}(e)$ rounds:
-   $$T_{\text{work}}(g) = \sum_{r=1}^R \left( \sum_{e \in g_r} T_{\text{exec}}(e) + (|g_r| - 1) \cdot T_{\text{internal\_rest}} + \max_{e \in g} T_{\text{rest}}(e) + T_{\text{overrun}} \right)$$
+   For a superset group with $R = \max_{e \in g} N_{\text{work}}(e)$ rounds, inter-round rest occurs for $R - 1$ intervals:
+   $$T_{\text{work}}(g) = \sum_{r=1}^R \left( \sum_{e \in g_r} T_{\text{exec}}(e, r) + (|g_r| - 1) \cdot T_{\text{internal\_rest}} + T_{\text{overrun}} \right) + (R - 1) \cdot \max_{e \in g} T_{\text{rest}}(e)$$
    where $T_{\text{internal\_rest}} = 40\text{ s}$ (station transition between paired lifts).
 
-### 6.2 Calibrated Model Constants
+The reported $\pm 20\%$ planning range ($[0.8\,T_{\text{session}}, 1.2\,T_{\text{session}}]$) is a sensitivity allowance, not a calibrated prediction interval.
+
+### 6.2 Planning Model Constants
 
 | Constant | Value | Description |
 | :--- | :--- | :--- |
-| `CAP_MIN` | $50.0\text{--}60.0\text{ min}$ | Hard per-session duration cap (loaded from `PROGRAM_METADATA`) |
-| `WARMUP_SET` | $75\text{ s}$ | One warmup ramp set including plate change and rest |
-| `EXEC_COMPOUND` | $45\text{ s}$ | Heavy compound set: setup, unrack, execution, rerack |
-| `EXEC_ISOLATION` | $30\text{ s}$ | Isolation set execution time |
+| `CAP_MIN` | $60.0\text{ min}$ | Default per-lift-session cap (overridden by `PROGRAM_METADATA["session_time_cap_minutes"]`, e.g., 50–60 min) |
+| `WARMUP_SET` | $75\text{ s}$ | One warmup ramp set including plate change and brief rest |
+| `EXEC_COMPOUND` | $45\text{ s}$ | Minimum work-set execution floor for `compound: True` lifts (otherwise `3 s/rep × sides` or timed duration) |
 | `SETUP_COMPOUND` | $90\text{ s}$ | Walk to rack, load barbell, set safety pins/box |
 | `SETUP_OTHER` | $40\text{ s}$ | Select dumbbells, set bench angle, adjust cable pin |
 | `SUPERSET_INTERNAL_REST` | $40\text{ s}$ | Transition time between paired exercises in a superset round |

@@ -32,7 +32,7 @@ Software verifies structure, citation resolution and configured policies. A gree
 
 ## Writing standard
 
-User-facing program text follows ASD-STE100 (Simplified Technical English) with BLUF (bottom line up front). This covers the description, `general_notes`, session `notes` and `details`, exercise `notes`, cardio `notes` and `details`, and the fixed text in `scripts/render_program.py`. A program opts in with `PROGRAM_METADATA["writing_standard"] = "ASD-STE100"`; the active program does. QA gate 9 (`scripts/check_writing_standard.py`) enforces the mechanical rules:
+User-facing program text follows ASD-STE100 (Simplified Technical English) with BLUF (bottom line up front). This covers the description, `general_notes`, session `notes` and `details`, exercise `notes`, cardio `notes` and `details`, and the fixed text in `scripts/render_program.py`. A program opts in with `PROGRAM_METADATA["writing_standard"] = "ASD-STE100"`; the default starter program (`programs/starter_full_body_2x.py`) opts in, while the other templates omit it by default (Gate 9 reports `SKIP` unless opted in). QA gate 9 (`scripts/check_writing_standard.py`) enforces the mechanical rules:
 
 - Each section (blank-line separated) starts with `BLUF:` (max 20 words) or `WARNING:`; max 6 sentences after it.
 - Max 20 words per sentence.

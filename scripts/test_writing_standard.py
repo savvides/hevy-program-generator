@@ -201,10 +201,17 @@ class ProgramGate(unittest.TestCase):
         prog["ROUTINES"][0]["exercises"][0]["notes"] = "Use a very long cue. " * 15
         self.assertTrue(any("Hevy note" in p and "characters" in p for p in cws.check_program(prog)))
 
-    def test_program_without_flag_is_skipped(self):
+    def test_starter_program_declares_and_passes(self):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             code = cws.main(["--program", "programs/starter_full_body_2x.py"])
+        self.assertEqual(code, 0, out.getvalue())
+        self.assertTrue(out.getvalue().startswith("PASS:"), out.getvalue())
+
+    def test_program_without_flag_is_skipped(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = cws.main(["--program", "programs/upper_lower_4x.py"])
         self.assertEqual(code, 0)
         self.assertTrue(out.getvalue().startswith("SKIP:"), out.getvalue())
 

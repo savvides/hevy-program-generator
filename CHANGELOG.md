@@ -4,6 +4,23 @@ All notable changes to **Hevy Program Generator** (`hevy-program-generator`) are
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-04
+
+### Added
+- Interactive Hevy API key setup and verification CLI (`scripts/setup_hevy.py`, `scripts/test_setup_hevy.py`) with actionable Hevy Pro onboarding instructions on auth failures in `build_routines.py` and `fetch_workouts.py`.
+- Plain-English AI-assistant prompt examples, Hevy ChatGPT/Claude connector comparison, and affiliate disclosure in `README.md`.
+- Opt-in Gate 9 (`ASD-STE100` + BLUF) coverage on the default starter program (`programs/starter_full_body_2x.py`) and regenerated `docs/program.html`.
+
+### Changed
+- Explicit `"8 per side"` unilateral rep prescription for `Dumbbell Step Up` in `programs/starter_full_body_2x.py` and `programs/three_day_split_3x.py`.
+- Trimmed and aligned `AGENTS.md` and `GEMINI.md`; updated `docs/architecture.md` with all 9 QA gates, all 3 shipped programs, and exact `estimate_session_time.py` formulas and constants.
+
+### Fixed
+- Added `scripts/test_setup_hevy.py` to `.github/workflows/ci.yml` so CI executes all 18 unit test modules.
+- Removed extraneous f-string prefix in `scripts/setup_hevy.py`.
+- Updated offline `consensus_client.py --query` examples in `README.md` and `GEMINI.md` to return cached hits without an API key.
+- Aligned primary corpus record count (`103` records) across `README.md`, `docs/evidence_base.md`, and `CHANGELOG.md`, and fixed the `Pallof` typo in `programs/starter_full_body_2x.py`.
+
 ## [1.0.0] - 2026-11-24
 
 ### Added
@@ -15,7 +32,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   - Deterministic energy-balance & body-composition tracker (`track_deficit.py`), pre-commit privacy leak gatekeeper (`check_privacy_leaks.py`, `install_hooks.py`), and readable HTML plan renderer (`render_program.py`).
 - **Evidence & Knowledge Base:**
   - Synthesized exercise and nutrition guidance (`docs/evidence_base.md`, `docs/nutrition_evidence_base.md`).
-  - 100-paper literature review index (`docs/research/2026-11-02-consensus-review.md`), authority manifest (`data/evidence_authority.json`), and 309-record offline bibliographic cache (`data/consensus_cache.json`).
+  - 103-paper literature review index (`docs/research/2026-11-02-consensus-review.md`), authority manifest (`data/evidence_authority.json`), and 309-record offline bibliographic cache (`data/consensus_cache.json`).
 - **Shipped Example Programs (`programs/`):**
   - `starter_full_body_2x.py` (default), `three_day_split_3x.py`, and `upper_lower_4x.py`, plus rendered HTML plan (`docs/program.html`).
 - **Open-Source Release & CI:**

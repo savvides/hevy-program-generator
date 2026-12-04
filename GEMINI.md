@@ -37,9 +37,9 @@ python3 scripts/build_routines.py                                     # sync act
 python3 scripts/build_routines.py --folder "<title>"                  # override the folder name
 
 # Consensus Academic Literature queries & cache inspection (zero credit offline hits)
-python3 scripts/consensus_client.py --query "seated leg curl lengthened hamstring"
+python3 scripts/consensus_client.py --query "seated leg curl"
 python3 scripts/consensus_client.py --doi "10.1249/MSS.0000000000002523"
-python3 scripts/consensus_client.py --query "rest intervals hypertrophy" --format markdown
+python3 scripts/consensus_client.py --query "failure hypertrophy" --format markdown
 python3 scripts/update_literature.py --dry-run                        # preview annual Consensus DOI refresh & discovery
 python3 scripts/update_literature.py --refresh-existing --discover    # refresh approved DOIs + discover new papers
 
@@ -64,7 +64,7 @@ python3 scripts/check_cache_schema.py                                 # Gate 7 c
 python3 scripts/check_import_health.py                                # Gate 8 import & CLI health
 python3 scripts/check_writing_standard.py --program <path>            # Gate 9 ASD-STE100 + BLUF text rules (opt-in)
 python3 scripts/render_program.py --check                             # verify readable HTML plan drift
-python3 -m unittest discover -s scripts -p "test_*.py"                # run all unit tests (17 test modules)
+python3 -m unittest discover -s scripts -p "test_*.py"                # run all unit tests (18 test modules)
 
 # Lint & type check (mirrors .github/workflows/ci.yml)
 ruff check scripts/ programs/

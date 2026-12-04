@@ -298,11 +298,12 @@ class TestQaGateFailurePaths(unittest.TestCase):
     def test_valid_programs_exit_zero_and_a_skipped_gate_is_not_shown_as_pass(self):
         starter = self._qa(REPO_ROOT / "programs/starter_full_body_2x.py")
         self.assertEqual(starter.returncode, 0, starter.stdout)
-        self.assertIn("[ SKIP ]", self._gate9_line(starter))  # does not declare the writing standard
+        self.assertIn("[ PASS ]", self._gate9_line(starter))
         three_day = self._qa(REPO_ROOT / "programs/three_day_split_3x.py")
         self.assertEqual(three_day.returncode, 0, three_day.stdout)
         upper_lower = self._qa(REPO_ROOT / "programs/upper_lower_4x.py")
         self.assertEqual(upper_lower.returncode, 0, upper_lower.stdout)
+        self.assertIn("[ SKIP ]", self._gate9_line(upper_lower))  # does not declare the writing standard
 
     def test_program_that_loads_but_fails_a_gate_exits_nonzero(self):
         prog = load_program("programs/starter_full_body_2x.py")

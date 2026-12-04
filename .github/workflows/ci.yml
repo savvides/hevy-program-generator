@@ -89,6 +89,9 @@ jobs:
     - name: Run Writing Standard Unit Tests (ASD-STE100 + BLUF)
       run: python3 scripts/test_writing_standard.py
 
+    - name: Run Hevy Setup CLI Unit Tests
+      run: python3 scripts/test_setup_hevy.py
+
   lint:
     runs-on: ubuntu-latest
     steps:

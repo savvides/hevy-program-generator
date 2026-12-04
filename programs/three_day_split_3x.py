@@ -136,7 +136,7 @@ ROUTINES = [
                 "compound": True,
                 "warmup_reps": [5, 5, 3],
                 "work_sets": 3,
-                "reps": "8",
+                "reps": "8 per side",
                 "rpe": 8,
                 "rest_seconds": 105,
                 "muscle_groups": ["quads", "glutes"],

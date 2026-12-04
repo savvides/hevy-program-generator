@@ -236,13 +236,13 @@ Search sports science literature or inspect cached studies:
 
 ```bash
 # Query literature with instant caching (or 0-credit offline cache hit)
-python3 scripts/consensus_client.py --query "seated leg curl lengthened hamstring" --limit 3
+python3 scripts/consensus_client.py --query "seated leg curl" --limit 3
 
 # Inspect study by DOI from local cache
 python3 scripts/consensus_client.py --doi "10.1249/MSS.0000000000002523"
 
 # Format markdown citation for evidence documentation
-python3 scripts/consensus_client.py --query "rest intervals hypertrophy" --format markdown
+python3 scripts/consensus_client.py --query "failure hypertrophy" --format markdown
 ```
 
 ### Synthesizing Programs with Pre-Flight QA (`scripts/suggest_program.py`)
@@ -343,7 +343,7 @@ The local knowledge base that informs program generation and citation verificati
 
 - [Exercise evidence](docs/evidence_base.md) — synthesized resistance-training and cardio guidance with study populations and limits.
 - [Nutrition evidence](docs/nutrition_evidence_base.md) — protein, energy-deficit, and fueling guidance.
-- [November 2, 2026 Consensus review](docs/research/2026-11-02-consensus-review.md) — 100-paper corpus index with DOIs, populations, policy notes, and appraisal depth.
+- [November 2, 2026 Consensus review](docs/research/2026-11-02-consensus-review.md) — 103-paper corpus index with DOIs, populations, policy notes, and appraisal depth.
 - [Evidence authority manifest](data/evidence_authority.json) — machine-readable corpus allowlist and program-citation supplements.
 - [Consensus bibliographic cache](data/consensus_cache.json) — offline-first bibliographic metadata for 309 papers (`doi`, `citation_key`, `authors`, `title`, `year`, `journal`, `consensus_url`) used by Gate 6 without network requests or verbatim third-party text.
 
