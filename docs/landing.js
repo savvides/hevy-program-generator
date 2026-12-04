@@ -87,6 +87,7 @@
     textarea.style.top = '0';
     document.body.appendChild(textarea);
     textarea.select();
+    textarea.setSelectionRange(0, textarea.value.length);
     var copied = false;
     try {
       copied = document.execCommand('copy');
@@ -154,7 +155,10 @@
           }
 
           button.textContent = 'Copied!';
-          liveRegion.textContent = 'Copied to clipboard.';
+          liveRegion.textContent = '';
+          window.setTimeout(function () {
+            liveRegion.textContent = 'Copied to clipboard.';
+          }, 10);
 
           resetTimer = window.setTimeout(function () {
             button.textContent = originalLabel;
