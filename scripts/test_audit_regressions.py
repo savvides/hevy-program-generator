@@ -249,6 +249,16 @@ class TestAuditRegressions(unittest.TestCase):
             nested_out.write_text("stale")
             self.assertEqual(subprocess.run(check_cmd, capture_output=True).returncode, 1)
 
+    def test_rendered_plan_evidence_links_match_output_directory(self):
+        prog = make_ste_program()
+        default_html = render(prog)
+        self.assertIn('href="../docs/evidence_base.md"', default_html)
+        self.assertIn('href="../docs/nutrition_evidence_base.md"', default_html)
+
+        docs_html = render(prog, output_path=REPO_ROOT / "docs" / "program.html")
+        self.assertIn('href="evidence_base.md"', docs_html)
+        self.assertIn('href="nutrition_evidence_base.md"', docs_html)
+
     def test_reviewed_reference_identifiers_and_unproven_scores(self):
         cache = json.loads(br.REPO_ROOT.joinpath("data/consensus_cache.json").read_text())
         papers = {p["citation_key"]: p for p in cache["papers"].values()}

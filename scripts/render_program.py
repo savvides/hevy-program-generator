@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from html import escape
+import os
 from pathlib import Path
 
 from estimate_session_time import routine_seconds, routine_time_range
@@ -45,7 +46,7 @@ def details(text: str) -> str:
     return f'<div class="details"><h3>Evidence and limits</h3>{paragraphs(text)}</div>' if text else ""
 
 
-def render(program: dict) -> str:
+def render(program: dict, output_path: Path | None = None) -> str:
     metadata = program["PROGRAM_METADATA"]
     title = escape(metadata["title"])
     css = (ROOT / "docs/program.css").read_text()
@@ -96,9 +97,12 @@ def render(program: dict) -> str:
         lines += [f'<h3>{escape(cardio["day"])}: {escape(cardio["type"])}</h3>',
                   f'<p>{escape(cardio["modality"])} · {cardio_duration_min(cardio):g} minutes.</p>',
                   paragraphs(cardio.get("notes", "")), details(cardio.get("details", ""))]
+    target_dir = (output_path or (ROOT / "programs/program.html")).resolve().parent
+    ex_href = escape(Path(os.path.relpath(ROOT / "docs/evidence_base.md", target_dir)).as_posix(), quote=True)
+    nut_href = escape(Path(os.path.relpath(ROOT / "docs/nutrition_evidence_base.md", target_dir)).as_posix(), quote=True)
     lines += [paragraphs(FOOTER_NOTE),
-              '<p><a href="evidence_base.md">Exercise evidence</a> · '
-              '<a href="nutrition_evidence_base.md">Nutrition evidence</a></p>',
+              f'<p><a href="{ex_href}">Exercise evidence</a> · '
+              f'<a href="{nut_href}">Nutrition evidence</a></p>',
               '</main></body></html>']
     return "\n".join(lines) + "\n"
 
@@ -109,7 +113,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=ROOT / "programs/program.html")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    expected = render(load_program(args.program))
+    expected = render(load_program(args.program), output_path=args.output)
     if args.check:
         if not args.output.exists() or args.output.read_text() != expected:
             print(f"FAIL: {args.output} is stale; run render_program.py with the same arguments without --check")
