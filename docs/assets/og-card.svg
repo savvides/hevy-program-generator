@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none" role="img" aria-label="Hevy Program Generator Open Graph Card">
+  <title>Hevy Program Generator</title>
+  <!-- Canvas background -->
+  <rect width="1200" height="630" fill="#F7F9FB"/>
+
+  <!-- Subtle grid dots / geometric framing -->
+  <rect x="48" y="48" width="1104" height="534" rx="24" fill="#FFFFFF" stroke="#E4E6E9" stroke-width="2"/>
+
+  <!-- Top #267FE8 accent bar inside card -->
+  <path d="M48 72C48 58.7452 58.7452 48 72 48H1128C1141.25 48 1152 58.7452 1152 72V76H48V72Z" fill="#267FE8"/>
+
+  <!-- Brand mark (barbell + code brackets) -->
+  <g transform="translate(104, 118)">
+    <rect width="72" height="72" rx="18" fill="#267FE8"/>
+    <path d="M20.25 24.75L10.125 36L20.25 47.25" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="23.625" y="33.75" width="24.75" height="4.5" rx="2.25" fill="#FFFFFF"/>
+    <rect x="27" y="23.625" width="4.5" height="24.75" rx="1.75" fill="#FFFFFF"/>
+    <rect x="40.5" y="23.625" width="4.5" height="24.75" rx="1.75" fill="#FFFFFF"/>
+    <path d="M51.75 24.75L61.875 36L51.75 47.25" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Repo tag -->
+  <rect x="196" y="136" width="244" height="36" rx="18" fill="#EBF4FF"/>
+  <text x="318" y="159" text-anchor="middle" fill="#267FE8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">savvides/hevy-program-generator</text>
+
+  <!-- Title & Subtitle -->
+  <text x="104" y="276" fill="#191A1B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-1.5">Hevy Program Generator</text>
+  <text x="104" y="332" fill="#4B525A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="500">Executable Training Programs · 9 QA Gates · Hevy Sync</text>
+
+  <!-- Divider -->
+  <line x1="104" y1="388" x2="1096" y2="388" stroke="#E4E6E9" stroke-width="2"/>
+
+  <!-- Verified Metric Pills -->
+  <g transform="translate(104, 430)">
+    <rect width="230" height="56" rx="28" fill="#F7F9FB" stroke="#E4E6E9" stroke-width="2"/>
+    <circle cx="32" cy="28" r="7" fill="#15803D"/>
+    <text x="52" y="35" fill="#191A1B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">0 External Deps</text>
+  </g>
+
+  <g transform="translate(358, 430)">
+    <rect width="232" height="56" rx="28" fill="#F7F9FB" stroke="#E4E6E9" stroke-width="2"/>
+    <circle cx="32" cy="28" r="7" fill="#267FE8"/>
+    <text x="52" y="35" fill="#191A1B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">451 Templates</text>
+  </g>
+
+  <g transform="translate(614, 430)">
+    <rect width="206" height="56" rx="28" fill="#F7F9FB" stroke="#E4E6E9" stroke-width="2"/>
+    <circle cx="32" cy="28" r="7" fill="#267FE8"/>
+    <text x="52" y="35" fill="#191A1B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">309 Papers</text>
+  </g>
+
+  <!-- QA Pass Badge on right -->
+  <g transform="translate(866, 430)">
+    <rect width="230" height="56" rx="28" fill="#E9F9EF" stroke="#BBF7D0" stroke-width="2"/>
+    <text x="115" y="35" text-anchor="middle" fill="#15803D" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="20" font-weight="700">QA: 9/9 PASS</text>
+  </g>
+
+  <!-- Bottom note -->
+  <text x="104" y="540" fill="#656D76" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="500">python3 scripts/qa_program.py  |  python3 scripts/build_routines.py</text>
+</svg>
