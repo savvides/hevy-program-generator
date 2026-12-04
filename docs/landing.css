@@ -303,13 +303,17 @@ pre {
 
 .hero-proof {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
+  flex-wrap: nowrap;
+  gap: 10px 18px;
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: var(--ink-secondary);
+}
+
+.hero-proof li {
+  white-space: nowrap;
 }
 
 .hero-proof strong {
@@ -379,7 +383,7 @@ pre {
 
 .code-block {
   margin: 0;
-  padding: 16px;
+  padding: 16px 16px 72px;
   font-size: 0.75rem;
   line-height: 1.55;
   overflow-x: auto;
@@ -410,7 +414,7 @@ pre {
 .phone-mockup {
   position: relative;
   width: 272px;
-  margin: -96px 0 0 auto;
+  margin: -56px 0 0 auto;
   background: #14171C;
   border: 6px solid #1E242D;
   border-radius: 28px;
@@ -551,8 +555,8 @@ pre {
 }
 
 .pop-card-pass {
-  left: -58px;
-  bottom: 52px;
+  right: calc(100% - 10px);
+  bottom: 28px;
   background: var(--success-bg);
   border: 1px solid var(--success-border);
   color: var(--success);
@@ -564,8 +568,8 @@ pre {
 }
 
 .pop-card-warmup {
-  right: -18px;
-  top: 52px;
+  right: -12px;
+  bottom: -20px;
   background: var(--amber-bg);
   border: 1px solid #FDE68A;
   color: var(--amber);
@@ -1394,6 +1398,7 @@ pre {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 24px;
+  min-width: 0;
 }
 
 .directory-card h3 {
@@ -1419,6 +1424,7 @@ pre {
   padding: 14px 4px;
   text-decoration: none;
   color: inherit;
+  min-width: 0;
   transition: transform 0.15s ease;
 }
 
@@ -1443,16 +1449,19 @@ pre {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .directory-text strong {
   font-size: 0.92rem;
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .directory-text span {
   font-size: 0.82rem;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 /* 9. Pre-Footer Dual Conversion Cards */
@@ -1513,7 +1522,7 @@ pre {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
+  grid-template-columns: 1.75fr repeat(4, minmax(0, 1fr));
   gap: 32px;
   margin-bottom: 36px;
 }
@@ -1530,7 +1539,8 @@ pre {
   font-weight: 600;
   color: var(--accent);
   text-decoration: none;
-  word-break: break-all;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .footer-col h4 {
@@ -1692,6 +1702,16 @@ pre {
     padding: 36px 0 48px;
   }
 
+  .hero-proof {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+  }
+
+  .hero-proof li {
+    white-space: normal;
+  }
+
   .hero-composite {
     padding: 0;
     display: flex;
@@ -1701,6 +1721,10 @@ pre {
 
   .code-window {
     width: 100%;
+  }
+
+  .code-block {
+    padding-bottom: 16px;
   }
 
   .phone-mockup {
