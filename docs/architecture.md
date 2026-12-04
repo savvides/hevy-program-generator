@@ -30,18 +30,16 @@ graph TD
         NB["Nutritional Physiology & Bioenergetics<br/>(docs/nutrition_evidence_base.md)"]
     end
 
-    subgraph "2. Program Definitions"
-        P1["programs/starter_full_body_2x.py"]
-        P2["programs/upper_lower_4x.py"]
-        P2b["programs/three_day_split_3x.py"]
-        P3["programs/program.py (User Private)"]
+    subgraph "2. Local Program Definitions (Gitignored)"
+        P1["suggest_program.py / AI Synthesis"]
+        P2["HEVY_PROGRAM Path"]
+        P3["programs/program.py (Default Local)"]
+        P1 -.->|Writes| P3
     end
 
     subgraph "3. Engine & Schema Validation"
         Loader["scripts/program_loader.py"]
-        P1 --> Loader
         P2 --> Loader
-        P2b --> Loader
         P3 --> Loader
     end
 
@@ -79,12 +77,11 @@ Training programs are decoupled from the synchronization and evaluation engine.
 
 ### 3.1 Path Resolution Hierarchy
 
-[`scripts/program_loader.py`](../scripts/program_loader.py) resolves the active program file using the following precedence:
+[`scripts/program_loader.py`](../scripts/program_loader.py) resolves the active program file using the following precedence (raising an actionable `FileNotFoundError` when none exists):
 
 1. **CLI Flag:** `--program <path>` passed explicitly to any engine script.
 2. **Environment Variable:** `HEVY_PROGRAM=<path>`.
-3. **Local User Program:** `programs/program.py` (gitignored, private by default).
-4. **Active Program Fallback:** `programs/starter_full_body_2x.py` (same default as `render_program.py`).
+3. **Local User Program:** `programs/program.py` (gitignored, private by default; default output of `scripts/suggest_program.py`).
 
 ### 3.2 Program Schema Specification
 
@@ -208,7 +205,7 @@ review ceiling. This is
 a configured screen, not a validated physiological ceiling or universal 80/20
 minute distribution. Milanović 2015 supports average VO2max benefits, Buchheit &
 Laursen 2013 covers interval variables and Seiler 2010 supplies endurance-athlete
-context; none validates every shipped interval dose or a 20-minute weekly floor.
+context; none validates every interval dose or a 20-minute weekly floor.
 
 ### 5.3 Nutrition Planning Scope ([`nutrition_evidence_base.md`](nutrition_evidence_base.md))
 
@@ -301,7 +298,7 @@ To ensure complete athlete privacy and zero data leakage:
    - Personal workout logs default to local `data/workouts/` (gitignored), or can be mapped entirely outside the repository directory using `HEVY_DATA_DIR` (e.g. `export HEVY_DATA_DIR=~/.hevy/workouts` or `--data-dir`).
    - [`fetch_workouts.py`](../scripts/fetch_workouts.py), [`calibrate_session_time.py`](../scripts/calibrate_session_time.py), and [`analyze_history.py`](../scripts/analyze_history.py) consume this path dynamically.
 2. **Personal Program Isolation (`HEVY_PROGRAM`):**
-   - Custom program definitions reside in gitignored `programs/program.py` or an external path specified via `export HEVY_PROGRAM=/path/to/my_program.py`.
+   - Custom program definitions and rendered HTML plans reside in gitignored `programs/` (`programs/program.py`, `programs/program.html`) or an external path specified via `export HEVY_PROGRAM=/path/to/my_program.py`.
 3. **Automated Pre-Commit Privacy Gatekeeper:**
-   - [`scripts/check_privacy_leaks.py`](../scripts/check_privacy_leaks.py) scans staged files before every commit, aborting if workout logs (`data/workouts/*`), environment secrets (`.env*`), custom routines (`programs/program.py`), or raw API keys are detected.
+   - [`scripts/check_privacy_leaks.py`](../scripts/check_privacy_leaks.py) scans staged files before every commit, aborting if workout logs (`data/workouts/*`), environment secrets (`.env*`), local program artifacts (`programs/*` except `.gitkeep`), `docs/program.html`, or raw API keys are detected.
    - Installed into `.git/hooks/pre-commit` via `python3 scripts/install_hooks.py`.

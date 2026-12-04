@@ -72,7 +72,7 @@ Copy and adapt any of these prompts — you don't need to mention file names or 
    > *"Design a 3-day full-body program on Mon/Wed/Fri under a 55-minute time cap using a barbell, adjustable bench, dumbbells, and a stationary bike. Account for mild lower-back sensitivity, separate research findings from coaching choices, and make sure all checks pass."*
 
 2. **Modify an existing program**
-   > *"In my 2-day starter program, swap Box Squat for a joint-friendly single-leg exercise, keep sessions under 55 minutes without cutting rest times, add a 40-minute Zone 2 bike ride on Sunday, and re-check the program."*
+   > *"In my current program, swap Squat (Barbell) for a joint-friendly single-leg exercise, keep sessions under 55 minutes without cutting rest times, add a 40-minute Zone 2 bike ride on Sunday, and re-check the program."*
 
 3. **Sync to Hevy & update the printable plan**
    > *"Validate my program, preview what will change in Hevy first, and once I confirm, sync it to Hevy and update the readable workout plan."*
@@ -86,18 +86,18 @@ Copy and adapt any of these prompts — you don't need to mention file names or 
 ### 3. Option B: Use the CLI Directly
 
 ```bash
-# 1. Validate a program against all 9 QA gates (starter_full_body_2x.py, upper_lower_4x.py, three_day_split_3x.py)
-python3 scripts/qa_program.py --program programs/starter_full_body_2x.py
+# 1. Synthesize a new program into gitignored programs/program.py (with automatic QA pre-flight)
+python3 scripts/suggest_program.py --days 3 --time-cap 60 --focus "General Strength & Conditioning"
 
-# 2. Synthesize a new program from movement patterns with automatic QA pre-flight
-python3 scripts/suggest_program.py --days 3 --time-cap 60 --focus "Strength" --output programs/my_program.py
+# 2. Validate the active program against all 9 QA gates
+python3 scripts/qa_program.py
 
-# 3. Render the readable HTML plan (docs/program.html)
+# 3. Render the readable HTML plan (gitignored programs/program.html)
 python3 scripts/render_program.py
 
 # 4. Preview Hevy sync without writing, then push routines to Hevy
-python3 scripts/build_routines.py --program programs/starter_full_body_2x.py --dry-run
-python3 scripts/build_routines.py --program programs/starter_full_body_2x.py
+python3 scripts/build_routines.py --dry-run
+python3 scripts/build_routines.py
 
 # 5. Pull workout history and print a deterministic lift/frequency summary
 python3 scripts/fetch_workouts.py && python3 scripts/analyze_history.py
@@ -110,12 +110,12 @@ python3 scripts/fetch_workouts.py && python3 scripts/analyze_history.py
 Programs are defined as declarative Python modules conforming to the strict schema enforced by [`scripts/program_loader.py`](scripts/program_loader.py):
 
 ```python
-"""Example program definition (programs/my_program.py)."""
+"""Example program definition (programs/program.py, gitignored)."""
 
 PROGRAM_METADATA = {
-    "title": "Full-Body 2x — Strength & VO2 Max",
+    "title": "Full-Body 2x — Strength & Conditioning",
     "version": "1.0.0",
-    "target_demographic": "General Strength & Longevity (Men 40+)",
+    "target_demographic": "General Strength & Conditioning",
     "session_time_cap_minutes": 60,
     "min_recovery_buffer_hours": 48,
     "description": "2-day full-body strength paired with polarized stationary bike cardio.",
@@ -128,7 +128,7 @@ ROUTINES = [
         "notes": "RPE 8 and warmup ramps are coaching choices; Grgic 2022 supports non-failure training.",
         "exercises": [
             {
-                "name": "Box Squat (Barbell)",
+                "name": "Squat (Barbell)",
                 "compound": True,
                 "warmup_reps": [5, 5, 3],
                 "work_sets": 3,
@@ -139,14 +139,14 @@ ROUTINES = [
                 "evidence_citation": "Grgic et al. 2022 (non-failure training; exact RPE and dose are coaching choices)",
             },
             {
-                "name": "Hip Abduction (Machine)",
+                "name": "Seated Leg Curl (Machine)",
                 "compound": False,
                 "warmup_reps": None,
                 "work_sets": 3,
-                "reps": "15-20",
-                "rpe": 10,
+                "reps": "10-12",
+                "rpe": 9,
                 "rest_seconds": 60,
-                "muscle_groups": ["glutes"],
+                "muscle_groups": ["hamstrings"],
                 "evidence_citation": "Grgic et al. 2022 (failure is not required; accessory effort is a coaching choice)",
             },
         ],
@@ -190,8 +190,8 @@ Run `python3 scripts/qa_program.py --program <path>` before syncing. A successfu
 scorecard means configured checks passed, not “100% compliant with sports science.”
 Actual recovery, training outcomes and individual suitability still require review.
 
-The default [readable plan](docs/program.html) is generated from
-`programs/starter_full_body_2x.py`, including set counts, instructions and time estimates:
+Render a readable HTML plan from your active program (default output: gitignored
+`programs/program.html`), including set counts, instructions and time estimates:
 
 ```bash
 python3 scripts/render_program.py
@@ -251,11 +251,11 @@ Generate a customized, evidence-grounded program tailored to specific weekly day
 
 ```bash
 # Synthesize an adult split with explicit reported context and a 60-minute time cap
-python3 scripts/suggest_program.py --days 3 --time-cap 60 --focus "Strength" --age-years 46 --sex "male" --primary-goal "strength" --output programs/my_program.py
+python3 scripts/suggest_program.py --days 3 --time-cap 60 --focus "Strength" --age-years 46 --sex "male" --primary-goal "strength"
 ```
 
 Optional `age_years`, `sex` and `primary_goal` describe reported context. Omitted
-values stay unknown; a focus/title such as "Men 40+" does not supply them. No automatic
+values stay unknown; free-text focus/title labels do not supply them. No automatic
 training or calorie dose follows. Explicit ages under 18 stop the adult generator.
 Joint-profile labels preserve selection constraints and do not provide clinical clearance.
 
@@ -274,7 +274,7 @@ Joint-profile labels preserve selection constraints and do not provide clinical 
                                ▼
 ┌─────────────────────────────────────────────────────────────┐
 │ 2. Synthesize Program Definition                            │
-│    Agent writes custom program to programs/my_program.py    │
+│    Agent writes custom program to programs/program.py       │
 └──────────────────────────────┬──────────────────────────────┘
                                │
                                ▼
@@ -327,7 +327,7 @@ export HEVY_DATA_DIR=~/.hevy/workouts
 Push your program definition to Hevy:
 
 ```bash
-python3 scripts/build_routines.py --program programs/starter_full_body_2x.py
+python3 scripts/build_routines.py
 ```
 
 - Automatically runs `qa_program.py` pre-flight checks before touching the network.

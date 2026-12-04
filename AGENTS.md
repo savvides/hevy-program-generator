@@ -32,7 +32,7 @@ Software verifies structure, citation resolution and configured policies. A gree
 
 ## Writing standard
 
-User-facing program text follows ASD-STE100 (Simplified Technical English) with BLUF (bottom line up front). This covers the description, `general_notes`, session `notes` and `details`, exercise `notes`, cardio `notes` and `details`, and the fixed text in `scripts/render_program.py`. A program opts in with `PROGRAM_METADATA["writing_standard"] = "ASD-STE100"`; the default starter program (`programs/starter_full_body_2x.py`) opts in, while the other templates omit it by default (Gate 9 reports `SKIP` unless opted in). QA gate 9 (`scripts/check_writing_standard.py`) enforces the mechanical rules:
+User-facing program text follows ASD-STE100 (Simplified Technical English) with BLUF (bottom line up front). This covers the description, `general_notes`, session `notes` and `details`, exercise `notes`, cardio `notes` and `details`, and the fixed text in `scripts/render_program.py`. A program opts in with `PROGRAM_METADATA["writing_standard"] = "ASD-STE100"` (Gate 9 reports `SKIP` unless opted in). QA gate 9 (`scripts/check_writing_standard.py`) enforces the mechanical rules:
 
 - Each section (blank-line separated) starts with `BLUF:` (max 20 words) or `WARNING:`; max 6 sentences after it.
 - Max 20 words per sentence.
@@ -74,7 +74,7 @@ Execute all checks from repository root:
 
 ```bash
 # 1. Full QA Scorecard (all 9 compiler gates)
-python3 scripts/qa_program.py --program programs/starter_full_body_2x.py
+python3 scripts/qa_program.py --program <path>
 
 # 2. Individual evaluation lanes
 python3 scripts/test_build_routines.py --program <path>          # Structural assertions & catalog resolution
@@ -84,7 +84,7 @@ python3 scripts/estimate_session_time.py --program <path>        # Gym duration 
 
 # 3. Unit test suite & CI lint/type checks
 python3 -m unittest discover -s scripts -p "test_*.py"
-ruff check scripts/ programs/ && mypy scripts/ programs/
+ruff check scripts/ && mypy scripts/
 
 # 4. Preview Hevy reconcile plan without network writes
 python3 scripts/build_routines.py --program <path> --dry-run
@@ -94,7 +94,7 @@ python3 scripts/build_routines.py --program <path> --dry-run
 
 ## 5. Program Schema & Architecture Invariants
 
-All programs in `programs/` must export three top-level variables conforming to the schema verified by `scripts/program_loader.py`:
+All programs in gitignored `programs/` must export three top-level variables conforming to the schema verified by `scripts/program_loader.py` (never commit files under `programs/` except `.gitkeep`):
 
 ### 5.1 Schema Contract
 
@@ -104,7 +104,7 @@ All programs in `programs/` must export three top-level variables conforming to 
 PROGRAM_METADATA = {
     "title": "Program Name",
     "version": "1.0.0",
-    "target_demographic": "General Strength & Longevity (Men 40+)",
+    "target_demographic": "General Strength & Conditioning",
     "session_time_cap_minutes": 60,  # Hard ceiling for duration simulator
     "min_recovery_buffer_hours": 48, # Configured start-to-start buffer, not proven recovery
     "description": "Program summary...",
@@ -117,7 +117,7 @@ ROUTINES = [
         "notes": "RPE 8 and warmup ramp are coaching choices; Grgic 2022 discusses non-failure training.",
         "exercises": [
             {
-                "name": "Box Squat (Barbell)",
+                "name": "Squat (Barbell)",
                 "compound": True,
                 "warmup_reps": [5, 5, 3],
                 "work_sets": 3,
@@ -128,14 +128,14 @@ ROUTINES = [
                 "evidence_citation": "Grgic et al. 2022 (non-failure training; exact RPE is a coaching choice)",
             },
             {
-                "name": "Hip Abduction (Machine)",
+                "name": "Seated Leg Curl (Machine)",
                 "compound": False,
                 "warmup_reps": None,
                 "work_sets": 3,
-                "reps": "15-20",
-                "rpe": 10,
+                "reps": "10-12",
+                "rpe": 9,
                 "rest_seconds": 60,
-                "muscle_groups": ["glutes"],
+                "muscle_groups": ["hamstrings"],
                 "evidence_citation": "Grgic et al. 2022 (failure is not required)",
             },
         ],

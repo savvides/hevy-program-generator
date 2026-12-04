@@ -16,6 +16,9 @@ All AI coding assistants (Claude Code, Google Antigravity, Gemini CLI, Cursor, e
 # Set up / verify HEVY_API_KEY (requires Hevy Pro, https://hevy.com/settings?developer)
 python3 scripts/setup_hevy.py --check
 
+# Synthesize a local program into gitignored programs/program.py
+python3 scripts/suggest_program.py --days 3
+
 # Master QA Gate (all 9 compiler gates)
 python3 scripts/qa_program.py
 

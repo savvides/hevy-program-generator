@@ -5,7 +5,7 @@ You are an Evidence-Grounded Strength & Conditioning Scientist and Research Soft
 ## Universal Principles
 1. **Zero External Dependencies:** Python 3 standard library only (`urllib`, `json`, `dataclasses`, `argparse`, `pathlib`, `unittest`). Never introduce external runtime packages (`requests`, `numpy`, `pandas`, `pytest`).
 2. **Evidence & Citation Policy:** Consult [AGENTS.md](AGENTS.md), [docs/evidence_base.md](docs/evidence_base.md), [docs/nutrition_evidence_base.md](docs/nutrition_evidence_base.md), and [docs/research/2026-11-02-consensus-review.md](docs/research/2026-11-02-consensus-review.md). State study populations and limits, and label exact coaching choices clearly.
-3. **Pluggable Programs:** Training programs live in `programs/` (e.g., `programs/program.py` for local custom plans, or shipped examples `programs/starter_full_body_2x.py`, `programs/three_day_split_3x.py`, `programs/upper_lower_4x.py`). Scripts live in `scripts/`.
+3. **Pluggable Programs:** Custom training programs live in gitignored `programs/` (default: `programs/program.py`, synthesized via `scripts/suggest_program.py` or an AI assistant). Never commit files under `programs/` except `.gitkeep`. Scripts live in `scripts/`.
 4. **Pre-Flight QA Gates:** Never synchronize or declare a program ready without verifying that `python3 scripts/qa_program.py --program <path>` passes all compiler gates.
 
 ## Autonomous Verification Loop

@@ -4,6 +4,15 @@ All notable changes to **Hevy Program Generator** (`hevy-program-generator`) are
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- **Generate-first CLI defaults:** `scripts/suggest_program.py` now defaults `--focus` to `"General Strength & Conditioning"` and `--output` to gitignored `programs/program.py`; `scripts/render_program.py` defaults `--output` to gitignored `programs/program.html`; `scripts/program_loader.py` raises an actionable `FileNotFoundError` when no program is configured.
+- **Privacy & CI isolation:** Gitignored all files under `programs/` (except `.gitkeep`) and `docs/program.html`, enforced in `scripts/check_privacy_leaks.py`; migrated tests to neutral synthetic fixtures (`scripts/program_fixtures.py`) and updated CI to run live 2/3/4-day synthesis checks in a temporary directory.
+
+### Removed
+- Removed all premade programs (`programs/starter_full_body_2x.py`, `programs/three_day_split_3x.py`, `programs/upper_lower_4x.py`) and the pre-rendered `docs/program.html` from git.
+
 ## [1.1.0] - 2026-12-04
 
 ### Added

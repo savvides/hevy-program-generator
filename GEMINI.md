@@ -25,14 +25,12 @@ python3 scripts/setup_hevy.py                                         # interact
 python3 scripts/setup_hevy.py --check                                 # verify configured HEVY_API_KEY
 
 # Master QA Gate (runs unit tests, volume evals, interference/recovery evals, time model, evidence grounding)
-python3 scripts/qa_program.py                                         # evaluates active/default program
-python3 scripts/qa_program.py --program programs/starter_full_body_2x.py
-python3 scripts/qa_program.py --program programs/three_day_split_3x.py
-python3 scripts/qa_program.py --program programs/upper_lower_4x.py
+python3 scripts/qa_program.py                                         # evaluates active program (HEVY_PROGRAM or programs/program.py)
+python3 scripts/qa_program.py --program <path>
 
 # Push program → Hevy (runs qa_program.py pre-flight automatically)
 python3 scripts/build_routines.py --dry-run                           # preview reconcile + payloads, no writes
-python3 scripts/build_routines.py --program programs/starter_full_body_2x.py --dry-run
+python3 scripts/build_routines.py --program <path> --dry-run
 python3 scripts/build_routines.py                                     # sync active program to Hevy
 python3 scripts/build_routines.py --folder "<title>"                  # override the folder name
 
@@ -43,8 +41,8 @@ python3 scripts/consensus_client.py --query "failure hypertrophy" --format markd
 python3 scripts/update_literature.py --dry-run                        # preview annual Consensus DOI refresh & discovery
 python3 scripts/update_literature.py --refresh-existing --discover    # refresh approved DOIs + discover new papers
 
-# Synthesize evidence-grounded program with automated QA pre-flight
-python3 scripts/suggest_program.py --days 3 --time-cap 60 --focus "Men 40+" --output programs/three_day_split_3x.py
+# Synthesize evidence-grounded program with automated QA pre-flight (writes programs/program.py by default)
+python3 scripts/suggest_program.py --days 3 --time-cap 60 --focus "General Strength & Conditioning"
 
 # Pull workout history → data/workouts/<id>.json (or HEVY_DATA_DIR)
 python3 scripts/fetch_workouts.py
@@ -67,8 +65,8 @@ python3 scripts/render_program.py --check                             # verify r
 python3 -m unittest discover -s scripts -p "test_*.py"                # run all unit tests (18 test modules)
 
 # Lint & type check (mirrors .github/workflows/ci.yml)
-ruff check scripts/ programs/
-mypy scripts/ programs/
+ruff check scripts/
+mypy scripts/
 ```
 
 `qa_program.py` executes all gates in one command and exits non-zero if any invariant is violated.
@@ -76,13 +74,13 @@ All gates must stay green before any program sync.
 
 ## Architecture
 
-- **The program is code, not data.** Pluggable program definitions live in `programs/` (e.g. `programs/starter_full_body_2x.py` — the default program — `programs/upper_lower_4x.py`, `programs/three_day_split_3x.py`, or custom `programs/program.py`). The program loader (`scripts/program_loader.py`) dynamically resolves the program from `--program`, `HEVY_PROGRAM` env var, `programs/program.py`, or the active default.
+- **The program is code, not data.** No premade programs are committed to the repository; `programs/` is a strictly local gitignored workspace (`programs/.gitkeep` only). The program loader (`scripts/program_loader.py`) dynamically resolves the active program from `--program`, `HEVY_PROGRAM`, or `programs/program.py` (raising an actionable `FileNotFoundError` when none exists).
 - **Tests and evals read the same source.** `test_build_routines.py`, `eval_program_volume.py`, `eval_recovery_interference.py`, `estimate_session_time.py`, and `eval_evidence_grounding.py` all consume the resolved program definition, ensuring immediate evaluation coverage.
 - **Offline-first Consensus cache (`data/consensus_cache.json`).** Pre-seeded with bibliographic metadata for core studies from `docs/evidence_base.md`. Gate 6 (`eval_evidence_grounding.py`) resolves citation entries without an API key or network access; it does not validate whether claims follow from papers. Live API calls (`--verify-online`) query the Consensus Academic API and cache responses with DOI deduplication.
 - **First-Principles Movement Pattern Registry (`scripts/movement_patterns.py`) & Synthesis (`scripts/suggest_program.py`).** Programs must never be cloned or anchored to existing repository templates. The synthesizer dynamically satisfies the 8 fundamental human movement patterns (Squat, Hinge, Horizontal Push/Pull, Vertical Push/Pull, Unilateral/Multi-Planar Lower, Joint Integrity/Core) mapped directly to lifter constraints (equipment, joint profile, tier) via constraint scoring, validating against the Hevy catalog and running `qa_program.py` pre-flight before outputting.
 - **Training policies:** Follow `AGENTS.md` and the corrected evidence documents for qualified defaults. `compound` selects the heavy-slot policy, not anatomy. Warmup weights are not exported. Rest, recovery and volume checks are planning rules, not safety guarantees.
 - **Isolation warmup invariant:** `test_isolations_have_no_warmups` requires `warmup_reps` to be `None` or `[]` whenever `compound: False` (even for multi-joint accessories like `Chin Up (Weighted)`). Put unlogged warmup cues in `general_notes` or `notes`.
-- **Single source of truth & schedule sync:** `python3 scripts/render_program.py` renders `docs/program.html` (`--check` detects drift).
+- **Single source of truth & schedule sync:** `python3 scripts/render_program.py` renders gitignored `programs/program.html` (`--check` detects drift).
 - **Exercise resolution is fuzzy.** Prescribed names are matched against the cached Hevy catalog (`data/exercise_templates.json`, 30-day TTL) via token-overlap scoring. Unresolved names print candidate titles and abort before writes.
 - **The sync is idempotent.** `plan_reconcile` matches desired routines to existing ones by `routine_key` (weekday prefix or normalized title). Match → PUT update in place; no match → POST create.
 
