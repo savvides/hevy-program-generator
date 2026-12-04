@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="Hevy Program Generator">
+  <title>Hevy Program Generator</title>
+  <rect width="64" height="64" rx="16" fill="#267FE8"/>
+  <!-- Left code bracket '<' -->
+  <path d="M18 22L9 32L18 42" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Geometric barbell -->
+  <rect x="21" y="30" width="22" height="4" rx="2" fill="#FFFFFF"/>
+  <rect x="24" y="21" width="4" height="22" rx="1.5" fill="#FFFFFF"/>
+  <rect x="36" y="21" width="4" height="22" rx="1.5" fill="#FFFFFF"/>
+  <!-- Right code bracket '>' -->
+  <path d="M46 22L55 32L46 42" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
