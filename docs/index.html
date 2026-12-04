@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hevy Program Generator — Executable Training Programs &amp; 9 QA Gates</title>
+  <meta name="description" content="Open-source, zero-dependency Python 3 training and nutrition engine. Define routines in Python, validate against 9 deterministic QA gates and 309 offline Consensus papers, and sync idempotently to Hevy.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hevy Program Generator — Write Programs. Verify Science. Sync to Hevy.">
+  <meta property="og:description" content="Executable Python training programs validated by 9 deterministic QA gates, calibrated session time budgets, and 309 offline Consensus bibliographic records.">
+  <meta property="og:image" content="./assets/og-card.svg">
+  <meta property="og:url" content="https://savvides.github.io/hevy-program-generator/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hevy Program Generator — Executable Training Programs &amp; 9 QA Gates">
+  <meta name="twitter:description" content="0 external dependencies, 9 QA gates, 451 cached Hevy templates, 309 offline Consensus papers.">
+  <meta name="twitter:image" content="./assets/og-card.svg">
+  <meta name="theme-color" content="#267FE8">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="./landing.css">
+  <script src="./landing.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- 1. Sticky Top Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#main-content" aria-label="Hevy Program Generator home">
+        <img class="brand-mark" src="./assets/favicon.svg" alt="" width="32" height="32">
+        <span class="brand-name">Hevy Program Generator</span>
+        <span class="brand-version">v1.1.0</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Toggle navigation menu"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <nav id="nav-menu" class="nav-menu" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#qa-scorecard">QA Gates</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#compare">Compare</a></li>
+          <li><a href="#quickstart">Quickstart</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="nav-link-accent" href="./program.html">View Live Plan</a>
+          <a class="btn btn-primary btn-sm" href="https://github.com/savvides/hevy-program-generator" target="_blank" rel="noopener noreferrer">
+            GitHub Repo
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. Hero Section (50/50 Split + Pop-Out Composite) -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            <span class="hero-line">Write Programs.</span>
+            <span class="hero-line hero-line-accent">Verify Science.</span>
+            <span class="hero-line">Sync to Hevy.</span>
+          </h1>
+          <p class="hero-subtitle">
+            An open-source, zero-dependency Python 3 training &amp; nutrition engine. Define routines in versioned code, verify them against 9 deterministic QA gates and 309 cached Consensus papers, and push idempotently to your Hevy app.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#quickstart">Get Started</a>
+            <a class="btn btn-secondary" href="./program.html">Inspect Live Plan</a>
+          </div>
+          <hr class="hero-divider">
+          <ul class="hero-proof" aria-label="Verified repository metrics">
+            <li><strong>0</strong> external deps</li>
+            <li><strong>9</strong> QA gates</li>
+            <li><strong>451</strong> cached templates</li>
+            <li><strong>309</strong> Consensus papers</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-label="Python QA code and Hevy mobile workout preview">
+          <div class="hero-composite">
+            <!-- Back Layer: Dark Python + QA Terminal Window -->
+            <div class="code-window">
+              <div class="window-chrome">
+                <span class="dot dot-red" aria-hidden="true"></span>
+                <span class="dot dot-amber" aria-hidden="true"></span>
+                <span class="dot dot-green" aria-hidden="true"></span>
+                <span class="window-title">starter_full_body_2x.py — qa_program.py</span>
+              </div>
+              <pre class="code-block"><code><span class="tok-kw">ROUTINES</span> = [{
+  <span class="tok-str">"name"</span>: <span class="tok-str">"Full-Body A — Squat / Bench / Pull"</span>,
+  <span class="tok-str">"day_key"</span>: <span class="tok-str">"Tuesday"</span>,
+  <span class="tok-str">"exercises"</span>: [{
+    <span class="tok-str">"name"</span>: <span class="tok-str">"Box Squat (Barbell)"</span>,
+    <span class="tok-str">"compound"</span>: <span class="tok-kw">True</span>,
+    <span class="tok-str">"warmup_reps"</span>: [<span class="tok-num">5</span>, <span class="tok-num">5</span>, <span class="tok-num">3</span>],
+    <span class="tok-str">"work_sets"</span>: <span class="tok-num">3</span>, <span class="tok-str">"reps"</span>: <span class="tok-str">"3-5"</span>, <span class="tok-str">"rpe"</span>: <span class="tok-num">8</span>,
+    <span class="tok-str">"rest_seconds"</span>: <span class="tok-num">120</span>,
+  }]
+}]
+<span class="tok-dim">$ python3 scripts/qa_program.py</span>
+<span class="tok-pass">[ PASS ]</span> 9/9 gates · 50 min (cap 60 min)</code></pre>
+            </div>
+
+            <!-- Front Layer: Dark-Bezel iPhone Preview -->
+            <div class="phone-mockup">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen">
+                <div class="phone-header">
+                  <span class="phone-eyebrow">TUESDAY · 50 MIN EST.</span>
+                  <strong class="phone-title">Full-Body A — Squat / Bench / Pull</strong>
+                </div>
+                <div class="phone-exercise">
+                  <div class="phone-ex-name">Box Squat (Barbell)</div>
+                  <div class="phone-ex-meta">3 work sets · 3–5 reps · RPE 8 · 120s rest</div>
+                </div>
+                <div class="phone-sets">
+                  <div class="set-row set-row-muted">
+                    <span class="badge-w">W</span>
+                    <span>5, 5, 3 ramp</span>
+                    <span class="set-tag">Warmup</span>
+                  </div>
+                  <div class="set-row">
+                    <span class="set-num">1</span>
+                    <span>3–5 reps @ RPE 8</span>
+                    <span class="set-check" aria-hidden="true">&#10003;</span>
+                  </div>
+                  <div class="set-row">
+                    <span class="set-num">2</span>
+                    <span>3–5 reps @ RPE 8</span>
+                    <span class="set-check" aria-hidden="true">&#10003;</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pop-out Floating Cards -->
+              <div class="pop-card pop-card-pass">
+                <span class="pop-badge-pass">[ PASS ]</span>
+                <span>1 · 3–5 @ RPE 8 · Rest 120s</span>
+              </div>
+              <div class="pop-card pop-card-warmup">
+                <span class="badge-w">W</span>
+                <span>5, 5, 3 Warmup Ramp</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Compatibility & Ecosystem Strip -->
+    <section class="ecosystem-strip" aria-label="Supported stack and coding agents">
+      <div class="container ecosystem-inner">
+        <p class="ecosystem-label">Works natively with your stack &amp; coding agent</p>
+        <ul class="ecosystem-list">
+          <li class="eco-pill">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z"></path></svg>
+            <span>Python 3.10+ Stdlib</span>
+          </li>
+          <li class="eco-pill">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16M7 8v8M17 8v8"></path></svg>
+            <span>Hevy REST API</span>
+          </li>
+          <li class="eco-pill">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+            <span>Consensus Academic</span>
+          </li>
+          <li class="eco-pill">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="8 7 3 12 8 17"></polyline><polyline points="16 7 21 12 16 17"></polyline></svg>
+            <span>Claude Code</span>
+          </li>
+          <li class="eco-pill">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M9 9l6 6M15 9l-6 6"></path></svg>
+            <span>Cursor</span>
+          </li>
+          <li class="eco-pill">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 3 21 19 3 19"></polygon></svg>
+            <span>Gemini CLI</span>
+          </li>
+          <li class="eco-pill">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="9 12 11.5 14.5 15.5 9.5"></polyline></svg>
+            <span>GitHub Actions</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Alternating 50/50 Feature Showcases -->
+    <section id="features" class="features-section">
+      <div class="container">
+        <!-- 4a. Programs as Executable Python (Visual Left / Text Right) -->
+        <article class="feature-row">
+          <div class="feature-visual">
+            <div class="visual-frame">
+              <div class="schema-card">
+                <div class="schema-header">
+                  <span class="schema-file">programs/starter_full_body_2x.py</span>
+                  <span class="schema-badge">0 deps</span>
+                </div>
+                <pre class="schema-code"><code>PROGRAM_METADATA = {
+  "title": "Full-Body 2x — Strength + Polarized Cardio",
+  "session_time_cap_minutes": 60,
+  "min_recovery_buffer_hours": 48,
+  "writing_standard": "ASD-STE100",
+}
+ROUTINES = [ ... ]        # 8 movement patterns
+CARDIO_SCHEDULE = [ ... ] # Zone 2 + VO2 Max 5x3</code></pre>
+                <div class="schema-footer">
+                  <span>program_loader.py</span>
+                  <span>&#10003; Schema validated</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-copy">
+            <h2>Programs as Executable Python</h2>
+            <p class="feature-lead">
+              Every training split is a clean, Git-versioned Python module exporting <code>PROGRAM_METADATA</code>, <code>ROUTINES</code>, and <code>CARDIO_SCHEDULE</code>—synthesized from 8 fundamental movement patterns instead of brittle templates.
+            </p>
+            <ul class="checklist">
+              <li>
+                <span class="check-circle" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg></span>
+                <span><strong>Git-versioned routines:</strong> Diff, branch, and roll back blocks just like application code.</span>
+              </li>
+              <li>
+                <span class="check-circle" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg></span>
+                <span><strong>451 cached Hevy templates:</strong> Token-overlap resolver verifies every exercise ID offline before sync.</span>
+              </li>
+              <li>
+                <span class="check-circle" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg></span>
+                <span><strong>Unilateral preservation:</strong> Prescriptions like <code>6-8 per side</code> keep both sides in one logged set.</span>
+              </li>
+              <li>
+                <span class="check-circle" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg></span>
+                <span><strong>Strict <code>program_loader.py</code> validation:</strong> Catches invalid RPE, missing citations, or malformed sets immediately.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 4b. Interactive 9-Gate QA Scorecard (Text Left / Visual Right) -->
+        <article id="qa-scorecard" class="feature-row feature-row-reverse">
+          <div class="feature-copy">
+            <h2>9 Deterministic QA Gates Before Any Sync</h2>
+            <p class="feature-lead">
+              <code>scripts/qa_program.py</code> acts as a compiler pre-flight check. Switch between the 3 shipped programs to inspect every gate, weekly work-set count, and session duration against its cap.
+            </p>
+            <ul class="checklist">
+              <li>
+                <span class="check-circle" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg></span>
+                <span><strong>Catalog &amp; invariants:</strong> Blocks unresolved exercise names or isolation warmups.</span>
+              </li>
+              <li>
+                <span class="check-circle" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg></span>
+                <span><strong>Volume, spacing &amp; RPE ceiling:</strong> Enforces 48h configured buffers and RPE &le; 8 on heavy slots.</span>
+              </li>
+              <li>
+                <span class="check-circle" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg></span>
+                <span><strong>Opt-in ASD-STE100 + BLUF:</strong> Gate 9 checks concise gym notes (&le;250 chars) when declared.</span>
+              </li>
+            </ul>
+            <p class="policy-note">
+              Note: A green QA scorecard verifies configured rules and citation key resolution—it is not medical clearance or proof of optimal programming.
+            </p>
+          </div>
+
+          <div class="feature-visual">
+            <div class="visual-frame">
+              <div class="scorecard-widget">
+                <div class="tab-bar" role="tablist" aria-label="Shipped program QA scorecards">
+                  <button
+                    type="button"
+                    id="qa-tab-starter"
+                    class="tab-btn is-active"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="qa-panel-starter"
+                    data-qa-tab="starter"
+                  >Full-Body 2x</button>
+                  <button
+                    type="button"
+                    id="qa-tab-three-day"
+                    class="tab-btn"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="qa-panel-three_day"
+                    data-qa-tab="three_day"
+                  >3-Day Split</button>
+                  <button
+                    type="button"
+                    id="qa-tab-upper-lower"
+                    class="tab-btn"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="qa-panel-upper_lower"
+                    data-qa-tab="upper_lower"
+                  >Upper / Lower 4x</button>
+                </div>
+
+                <!-- Panel 1: Starter Full-Body 2x -->
+                <div
+                  id="qa-panel-starter"
+                  class="qa-panel"
+                  role="tabpanel"
+                  aria-labelledby="qa-tab-starter"
+                  data-qa-panel="starter"
+                >
+                  <div class="qa-summary-bar">
+                    <span><strong>starter_full_body_2x.py</strong> · 30 work sets/wk · Cap 60 min</span>
+                    <span class="badge-pass">9/9 PASS</span>
+                  </div>
+                  <ul class="gate-list">
+                    <li><span>1. Catalog &amp; Structural Integrity</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>2. Session Duration (&le;60 min: 50 min / 51 min)</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>3. Configured Volume &amp; Frequency</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>4. Configured Scheduling &amp; Cardio</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>5. Configured Heavy-Lift RPE Ceiling</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>6. Citation Resolution (not claim verification)</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>7. Cache Schema Integrity</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>8. Import Health</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>9. Writing Standard (ASD-STE100 + BLUF)</span><span class="gate-pass">[ PASS ]</span></li>
+                  </ul>
+                </div>
+
+                <!-- Panel 2: Three-Day Split 3x -->
+                <div
+                  id="qa-panel-three_day"
+                  class="qa-panel"
+                  role="tabpanel"
+                  aria-labelledby="qa-tab-three-day"
+                  data-qa-panel="three_day"
+                  hidden
+                >
+                  <div class="qa-summary-bar">
+                    <span><strong>three_day_split_3x.py</strong> · 48 work sets/wk · Cap 60 min</span>
+                    <span class="badge-pass">8/9 PASS</span>
+                  </div>
+                  <ul class="gate-list">
+                    <li><span>1. Catalog &amp; Structural Integrity</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>2. Session Duration (&le;60 min: 49 / 45 / 36 min)</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>3. Configured Volume &amp; Frequency</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>4. Configured Scheduling &amp; Cardio</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>5. Configured Heavy-Lift RPE Ceiling</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>6. Citation Resolution (not claim verification)</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>7. Cache Schema Integrity</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>8. Import Health</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>9. Writing Standard (opt-in not declared)</span><span class="gate-skip">[ SKIP ]</span></li>
+                  </ul>
+                </div>
+
+                <!-- Panel 3: Upper / Lower 4x -->
+                <div
+                  id="qa-panel-upper_lower"
+                  class="qa-panel"
+                  role="tabpanel"
+                  aria-labelledby="qa-tab-upper-lower"
+                  data-qa-panel="upper_lower"
+                  hidden
+                >
+                  <div class="qa-summary-bar">
+                    <span><strong>upper_lower_4x.py</strong> · 39 work sets/wk · Cap 50 min</span>
+                    <span class="badge-pass">8/9 PASS</span>
+                  </div>
+                  <ul class="gate-list">
+                    <li><span>1. Catalog &amp; Structural Integrity</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>2. Session Duration (&le;50 min: 37 / 31 / 31 / 30 min)</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>3. Configured Volume &amp; Frequency</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>4. Configured Scheduling &amp; Cardio</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>5. Configured Heavy-Lift RPE Ceiling</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>6. Citation Resolution (not claim verification)</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>7. Cache Schema Integrity</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>8. Import Health</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>9. Writing Standard (opt-in not declared)</span><span class="gate-skip">[ SKIP ]</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4c. Calibrated Session Time Simulator (Visual Left / Text Right) -->
+        <article class="feature-row">
+          <div class="feature-visual">
+            <div class="visual-frame">
+              <div class="time-card">
+                <div class="time-card-header">
+                  <strong>estimate_session_time.py</strong>
+                  <span class="time-cap-tag">Cap: 60 min</span>
+                </div>
+                <div class="time-bar-group">
+                  <div class="time-bar-label">
+                    <span>Full-Body A (Tue)</span>
+                    <span><strong>50 min</strong> <span class="muted">(40–60 min range)</span></span>
+                  </div>
+                  <div class="time-track" role="img" aria-label="Full-Body A nominal 50 minutes out of 60 minute cap">
+                    <div class="time-fill" style="width: 83.3%;"></div>
+                    <div class="time-cap-line" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="time-bar-group">
+                  <div class="time-bar-label">
+                    <span>Full-Body B (Sun)</span>
+                    <span><strong>51 min</strong> <span class="muted">(41–61 min range)</span></span>
+                  </div>
+                  <div class="time-track" role="img" aria-label="Full-Body B nominal 51 minutes out of 60 minute cap">
+                    <div class="time-fill" style="width: 85%;"></div>
+                    <div class="time-cap-line" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div class="time-calibration-note">
+                  <code>calibrate_session_time.py</code> compares logged Hevy wall-clock times for matching program versions.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-copy">
+            <h2>Calibrated Session Time Budgets</h2>
+            <p class="feature-lead">
+              Never guess whether a workout fits your lunch break. The simulator models warmup ramps, rep tempo, bilateral vs. unilateral transitions, and full rest intervals with an explicit &plusmn;20% planning range.
+            </p>
+            <ul class="checklist">
+              <li>
+                <span class="check-circle" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg></span>
+                <span><strong>Honest rest preservation:</strong> Never cuts prescribed rests or warmups to force a session under cap.</span>
+              </li>
+              <li>
+                <span class="check-circle" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg></span>
+                <span><strong>Real-world calibration:</strong> Compare nominal estimates against your actual logged Hevy timestamps.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 4d. Offline-First Literature Grounding (Text Left / Visual Right) -->
+        <article class="feature-row feature-row-reverse">
+          <div class="feature-copy">
+            <h2>Offline-First Literature Grounding</h2>
+            <p class="feature-lead">
+              Every exercise citation resolves offline against <code>data/consensus_cache.json</code>—built from a 103-paper Consensus review and 8 explicit program-citation supplements, with zero API keys required.
+            </p>
+            <ul class="checklist">
+              <li>
+                <span class="check-circle" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg></span>
+                <span><strong>Findings vs. coaching choices:</strong> Clearly separates what a study supports from exact rep/RPE choices.</span>
+              </li>
+              <li>
+                <span class="check-circle" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg></span>
+                <span><strong>309 bibliographic records:</strong> DOI-deduplicated local cache; optional live refresh via Consensus API.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="feature-visual">
+            <div class="visual-frame">
+              <div class="literature-card">
+                <div class="lit-stats-row">
+                  <div class="lit-stat">
+                    <span class="lit-num">309</span>
+                    <span class="lit-label">Cached Papers</span>
+                  </div>
+                  <div class="lit-stat">
+                    <span class="lit-num">103</span>
+                    <span class="lit-label">Primary Corpus</span>
+                  </div>
+                  <div class="lit-stat">
+                    <span class="lit-num">8</span>
+                    <span class="lit-label">Supplements</span>
+                  </div>
+                </div>
+                <div class="lit-record">
+                  <div class="lit-record-head">
+                    <span class="lit-key">Grgic et al. 2022</span>
+                    <span class="gate-pass">[ RESOLVED ]</span>
+                  </div>
+                  <p class="lit-meta">
+                    Non-failure vs. failure resistance training · <code>evidence_authority.json</code>
+                  </p>
+                  <p class="lit-limit">
+                    Coaching policy: exact RPE 8 and warmup ramp are coaching choices, not study mandates.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4e. Idempotent Hevy Sync & Privacy Guardrails (Visual Left / Text Right) -->
+        <article class="feature-row">
+          <div class="feature-visual">
+            <div class="visual-frame">
+              <div class="sync-card">
+                <div class="sync-header">
+                  <span>build_routines.py --dry-run</span>
+                  <span class="sync-badge">Idempotent</span>
+                </div>
+                <ul class="sync-rows">
+                  <li>
+                    <span class="verb verb-put">PUT</span>
+                    <span>/v1/routines/{id} — Full-Body A (matched)</span>
+                  </li>
+                  <li>
+                    <span class="verb verb-post">POST</span>
+                    <span>/v1/routines — Full-Body B (new)</span>
+                  </li>
+                  <li>
+                    <span class="verb verb-flag">FLAG</span>
+                    <span>Orphaned routine — manual app cleanup</span>
+                  </li>
+                </ul>
+                <div class="sync-footer">
+                  <span><code>fetch_workouts.py</code> &rarr; gitignored JSON</span>
+                  <span><code>check_privacy_leaks.py</code> &rarr; 0 leaks</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-copy">
+            <h2>Idempotent Hevy Sync &amp; Privacy Guardrails</h2>
+            <p class="feature-lead">
+              Preview every routine change with <code>--dry-run</code> before touching your Hevy account. Pull workout history into local gitignored JSON protected by pre-commit secret scanning.
+            </p>
+            <ul class="checklist">
+              <li>
+                <span class="check-circle" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg></span>
+                <span><strong>In-place updates:</strong> Matches routines by weekday key or title via <code>PUT</code>/<code>POST</code> without duplicates.</span>
+              </li>
+              <li>
+                <span class="check-circle" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg></span>
+                <span><strong>Pre-commit leak gatekeeper:</strong> <code>check_privacy_leaks.py</code> blocks accidental commits of keys or logs.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Mid-Page Clone Banner -->
+    <section class="clone-banner">
+      <div class="container clone-inner">
+        <h2>Train with Version-Controlled Precision</h2>
+        <p class="clone-lead">Zero external packages. Clone the repo and run all 9 QA gates locally in seconds.</p>
+        <div class="clone-bar">
+          <code id="copy-clone-cmd">git clone https://github.com/savvides/hevy-program-generator.git</code>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm copy-btn"
+            data-copy-target="copy-clone-cmd"
+          >Copy</button>
+        </div>
+        <div class="clone-cta">
+          <a class="btn btn-primary" href="#quickstart">Open Docs &amp; Quickstart</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Connector vs. Engine Comparison Table -->
+    <section id="compare" class="compare-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why Not Just Use Hevy&rsquo;s ChatGPT or Claude Connector?</h2>
+          <p class="section-sub">
+            Hevy&rsquo;s native connectors optimize for fast chat brainstorming; <code>hevy-program-generator</code> adds deterministic QA, calibrated timing, and local Git ownership.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Dimension</th>
+                <th scope="col">Hevy ChatGPT / Claude Connector</th>
+                <th scope="col"><code>hevy-program-generator</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Setup &amp; UX</th>
+                <td>1-click OAuth in Hevy; works from web or mobile chat with no terminal.</td>
+                <td>Local Git repo + Python 3 (0 external deps) + optional <code>HEVY_API_KEY</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Pre-sync validation</th>
+                <td>Best-effort LLM judgment; no automated checks before saving.</td>
+                <td>9 deterministic QA gates checking catalog, time cap, volume, spacing, RPE, citations, and note rules.</td>
+              </tr>
+              <tr>
+                <th scope="row">Session duration</th>
+                <td>Rough LLM estimate.</td>
+                <td>Per-set, warmup, unilateral, and rest simulator calibrated against logged Hevy workouts.</td>
+              </tr>
+              <tr>
+                <th scope="row">Evidence &amp; citations</th>
+                <td>Model memory or ad-hoc search; study findings and coaching opinions can blend.</td>
+                <td>Audited evidence docs + offline 309-paper Consensus cache separating study limits from coaching choices.</td>
+              </tr>
+              <tr>
+                <th scope="row">Sync &amp; versioning</th>
+                <td>Direct chat writes; plans live in chat threads and the Hevy app.</td>
+                <td>Git-versioned Python source, <code>--dry-run</code> diffs, idempotent <code>PUT</code>/<code>POST</code> reconcile, and HTML export.</td>
+              </tr>
+              <tr>
+                <th scope="row">Data &amp; portability</th>
+                <td>Workout history pulled into cloud chat sessions.</td>
+                <td>Local gitignored JSON archive with pre-commit leak protection; works with any coding agent or CLI.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Shipped Programs Grid -->
+    <section id="programs" class="programs-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Three Ready-to-Run Programs</h2>
+          <p class="section-sub">
+            Every shipped program is verified against <code>qa_program.py</code> and <code>estimate_session_time.py</code>.
+          </p>
+        </div>
+
+        <div class="program-grid">
+          <article class="program-card">
+            <div class="program-card-top">
+              <span class="badge-pass">9/9 PASS</span>
+              <span class="program-cap">60 min cap</span>
+            </div>
+            <h3>Full-Body 2x — Strength + Polarized Cardio</h3>
+            <p class="program-file"><code>starter_full_body_2x.py</code></p>
+            <ul class="program-metrics">
+              <li>Full-Body A: <strong>50 min</strong> (40–60)</li>
+              <li>Full-Body B: <strong>51 min</strong> (41–61)</li>
+              <li>Weekly work sets: <strong>30</strong> · Gate 9 ASD-STE100 + BLUF</li>
+            </ul>
+            <a class="program-link" href="./program.html">Inspect rendered HTML plan &rarr;</a>
+          </article>
+
+          <article class="program-card">
+            <div class="program-card-top">
+              <span class="badge-pass">8/9 PASS · Gate 9 SKIP</span>
+              <span class="program-cap">60 min cap</span>
+            </div>
+            <h3>Three-Day Split 3x — Strength &amp; Polarized Cardio</h3>
+            <p class="program-file"><code>three_day_split_3x.py</code></p>
+            <ul class="program-metrics">
+              <li>Tuesday Upper: <strong>49 min</strong> (39–59)</li>
+              <li>Friday Anterior Lower: <strong>45 min</strong> (36–54)</li>
+              <li>Sunday Posterior: <strong>36 min</strong> (29–43) · <strong>48</strong> work sets/wk</li>
+            </ul>
+            <a class="program-link" href="https://github.com/savvides/hevy-program-generator/blob/main/programs/three_day_split_3x.py" target="_blank" rel="noopener noreferrer">View Python source &rarr;</a>
+          </article>
+
+          <article class="program-card">
+            <div class="program-card-top">
+              <span class="badge-pass">8/9 PASS · Gate 9 SKIP</span>
+              <span class="program-cap">50 min cap</span>
+            </div>
+            <h3>Upper / Lower 4x — Hypertrophy &amp; Aerobic Base</h3>
+            <p class="program-file"><code>upper_lower_4x.py</code></p>
+            <ul class="program-metrics">
+              <li>Upper A: <strong>37 min</strong> (29–44) · Lower A: <strong>31 min</strong> (25–37)</li>
+              <li>Upper B: <strong>31 min</strong> (25–37) · Lower B: <strong>30 min</strong> (24–36)</li>
+              <li>Weekly work sets: <strong>39</strong></li>
+            </ul>
+            <a class="program-link" href="https://github.com/savvides/hevy-program-generator/blob/main/programs/upper_lower_4x.py" target="_blank" rel="noopener noreferrer">View Python source &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Quickstart & Documentation Directory -->
+    <section id="quickstart" class="quickstart-section">
+      <div class="container quickstart-grid">
+        <div class="quickstart-card">
+          <h2>Quickstart in Seconds</h2>
+          <p class="quickstart-lead">Run the CLI directly or open the repository in your AI coding assistant.</p>
+
+          <div class="tab-bar" role="tablist" aria-label="Quickstart modes">
+            <button
+              type="button"
+              id="qs-tab-cli"
+              class="tab-btn is-active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="qs-panel-cli"
+              data-qs-tab="cli"
+            >CLI Quickstart</button>
+            <button
+              type="button"
+              id="qs-tab-ai"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="qs-panel-ai"
+              data-qs-tab="ai"
+            >AI Assistant Prompt</button>
+          </div>
+
+          <div
+            id="qs-panel-cli"
+            class="qs-panel"
+            role="tabpanel"
+            aria-labelledby="qs-tab-cli"
+            data-qs-panel="cli"
+          >
+            <div class="code-box">
+              <pre id="copy-cli-cmd"><code>git clone https://github.com/savvides/hevy-program-generator.git
+cd hevy-program-generator
+python3 scripts/qa_program.py --program programs/starter_full_body_2x.py
+python3 scripts/suggest_program.py --days 3 --time-cap 60 --output programs/my_program.py
+python3 scripts/build_routines.py --program programs/starter_full_body_2x.py --dry-run</code></pre>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm copy-btn"
+                data-copy-target="copy-cli-cmd"
+              >Copy</button>
+            </div>
+          </div>
+
+          <div
+            id="qs-panel-ai"
+            class="qs-panel"
+            role="tabpanel"
+            aria-labelledby="qs-tab-ai"
+            data-qs-panel="ai"
+            hidden
+          >
+            <div class="code-box">
+              <pre id="copy-ai-prompt"><code>Design a 3-day full-body program on Mon/Wed/Fri under a 55-minute time cap using a barbell, adjustable bench, dumbbells, and a stationary bike. Account for mild lower-back sensitivity, separate research findings from coaching choices, and make sure all 9 QA checks pass.</code></pre>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm copy-btn"
+                data-copy-target="copy-ai-prompt"
+              >Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="directory-card" aria-label="Documentation directory">
+          <h3>Documentation Directory</h3>
+          <ul class="directory-list">
+            <li>
+              <a class="directory-row" href="https://github.com/savvides/hevy-program-generator/blob/main/README.md" target="_blank" rel="noopener noreferrer">
+                <span class="arrow-circle" aria-hidden="true">&rarr;</span>
+                <span class="directory-text">
+                  <strong>README.md</strong>
+                  <span>Setup, CLI reference, and Hevy sync workflow</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="directory-row" href="https://github.com/savvides/hevy-program-generator/blob/main/docs/evidence_base.md" target="_blank" rel="noopener noreferrer">
+                <span class="arrow-circle" aria-hidden="true">&rarr;</span>
+                <span class="directory-text">
+                  <strong>docs/evidence_base.md</strong>
+                  <span>Resistance training, volume, RPE, and cardio evidence</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="directory-row" href="https://github.com/savvides/hevy-program-generator/blob/main/docs/nutrition_evidence_base.md" target="_blank" rel="noopener noreferrer">
+                <span class="arrow-circle" aria-hidden="true">&rarr;</span>
+                <span class="directory-text">
+                  <strong>docs/nutrition_evidence_base.md</strong>
+                  <span>Protein, fueling, and bioenergetics limits</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="directory-row" href="https://github.com/savvides/hevy-program-generator/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer">
+                <span class="arrow-circle" aria-hidden="true">&rarr;</span>
+                <span class="directory-text">
+                  <strong>docs/architecture.md</strong>
+                  <span>Module map, 8 movement patterns, and sync contracts</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 9. Pre-Footer Dual Conversion Cards -->
+    <section class="conversion-section">
+      <div class="container conversion-grid">
+        <article class="conversion-card">
+          <span class="conversion-eyebrow">Offline Engine · Zero API Keys</span>
+          <h3>For Local Synthesis &amp; Validation</h3>
+          <p>
+            Synthesize custom splits from 8 movement patterns, run all 9 deterministic QA gates, verify 309 cached citations, and render <code>docs/program.html</code> with zero keys or subscriptions.
+          </p>
+          <a class="btn btn-secondary" href="https://github.com/savvides/hevy-program-generator" target="_blank" rel="noopener noreferrer">
+            Clone on GitHub
+          </a>
+        </article>
+
+        <article class="conversion-card">
+          <span class="conversion-eyebrow">Hevy Pro Cloud Sync</span>
+          <h3>For Two-Way Hevy App Sync</h3>
+          <p>
+            Push validated routines directly to your mobile Hevy app and pull workout history into gitignored JSON via <code>HEVY_API_KEY</code>.
+          </p>
+          <a class="btn btn-primary" href="https://www.joinhevy.com/3Z4JDBZ/2CTPL/" target="_blank" rel="noopener noreferrer sponsored">
+            Sign Up for Hevy Pro
+          </a>
+          <p class="affiliate-note">
+            Affiliate link: if you subscribe through this link, the maintainer may earn a commission at no extra cost to you.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. 5-Column Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand" href="#main-content">
+            <img class="brand-mark" src="./assets/favicon.svg" alt="" width="28" height="28">
+            <span class="brand-name">Hevy Program Generator</span>
+          </a>
+          <p class="footer-tagline">
+            Executable, evidence-grounded training programs in zero-dependency Python 3.
+          </p>
+          <a class="footer-gh-link" href="https://github.com/savvides/hevy-program-generator" target="_blank" rel="noopener noreferrer">
+            github.com/savvides/hevy-program-generator
+          </a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Engine</h3>
+          <ul>
+            <li><a href="#features">Executable Python</a></li>
+            <li><a href="#qa-scorecard">9 QA Gates</a></li>
+            <li><a href="#compare">Connector Comparison</a></li>
+            <li><a href="#quickstart">Quickstart</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Programs</h3>
+          <ul>
+            <li><a href="./program.html">Starter Full-Body 2x</a></li>
+            <li><a href="#programs">Three-Day Split 3x</a></li>
+            <li><a href="#programs">Upper / Lower 4x</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Evidence</h3>
+          <ul>
+            <li><a href="https://github.com/savvides/hevy-program-generator/blob/main/docs/evidence_base.md" target="_blank" rel="noopener noreferrer">Exercise Evidence</a></li>
+            <li><a href="https://github.com/savvides/hevy-program-generator/blob/main/docs/nutrition_evidence_base.md" target="_blank" rel="noopener noreferrer">Nutrition Evidence</a></li>
+            <li><a href="https://github.com/savvides/hevy-program-generator/blob/main/docs/research/2026-11-02-consensus-review.md" target="_blank" rel="noopener noreferrer">Consensus Review</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Project</h3>
+          <ul>
+            <li><a href="https://github.com/savvides/hevy-program-generator/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>
+            <li><a href="https://github.com/savvides/hevy-program-generator/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a></li>
+            <li><a href="https://github.com/savvides/hevy-program-generator/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer">Architecture</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <p>
+          MIT License &middot; Copyright (c) 2026 Philippos Savvides.
+          <code>hevy-program-generator</code> is an independent open-source project and is not officially affiliated with or endorsed by Hevy.
+        </p>
+        <p>
+          Affiliate disclosure: links to <code>joinhevy.com</code> are affiliate links that may earn a commission at no extra cost to you.
+          Provided for educational and training-planning purposes only; it is not medical advice, physical therapy, or clinical clearance, and automated QA checks do not establish individual physiological safety or optimal programming.
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

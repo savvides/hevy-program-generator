@@ -92,6 +92,9 @@ jobs:
     - name: Run Hevy Setup CLI Unit Tests
       run: python3 scripts/test_setup_hevy.py
 
+    - name: Run Landing Page Unit Tests
+      run: python3 scripts/test_landing_page.py
+
   lint:
     runs-on: ubuntu-latest
     steps:
