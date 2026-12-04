@@ -62,6 +62,11 @@ pre {
   outline-offset: 2px;
 }
 
+section[id],
+article[id] {
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -1507,7 +1512,7 @@ pre {
   font-size: 0.95rem;
 }
 
-.affiliate-note {
+.conversion-card .affiliate-note {
   margin: 14px 0 0;
   font-size: 0.8rem;
   color: var(--muted);
@@ -1543,7 +1548,7 @@ pre {
   overflow-wrap: break-word;
 }
 
-.footer-col h4 {
+.footer-col h3 {
   margin: 0 0 12px;
   font-size: 0.88rem;
   font-weight: 700;
@@ -1584,6 +1589,12 @@ pre {
 }
 
 /* Responsive Breakpoints */
+@media (max-width: 1180px) {
+  .hero-proof {
+    flex-wrap: wrap;
+  }
+}
+
 @media (max-width: 1024px) {
   .nav-toggle {
     display: inline-flex;

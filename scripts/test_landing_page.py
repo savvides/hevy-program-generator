@@ -144,7 +144,14 @@ class LandingHtmlStructureTests(unittest.TestCase):
         self.assertTrue(has_main, "Missing <main id='main-content'>")
 
         ids = {attrs.get("id") for _, attrs in parser.elements if attrs.get("id")}
-        for required_id in ("features", "qa-scorecard", "programs", "compare", "quickstart", "nav-menu"):
+        for required_id in (
+            "features",
+            "qa-scorecard",
+            "programs",
+            "compare",
+            "quickstart",
+            "nav-menu",
+        ):
             self.assertIn(required_id, ids, f"Missing required element id='{required_id}'")
 
         classes = {
@@ -206,66 +213,47 @@ class LandingHtmlStructureTests(unittest.TestCase):
         self.assertTrue(INDEX_HTML_PATH.is_file(), f"Missing landing page: {INDEX_HTML_PATH}")
         _, parser = _parse_index_html()
 
-        by_id = {
-            attrs["id"]: (tag, attrs)
-            for tag, attrs in parser.elements
-            if attrs.get("id")
-        }
+        by_id: dict[str, tuple[str, dict[str, Optional[str]]]] = {}
+        for tag, attrs in parser.elements:
+            elem_id = attrs.get("id")
+            if isinstance(elem_id, str) and elem_id:
+                by_id[elem_id] = (tag, attrs)
 
-        qa_tabs = [
-            (tag, attrs)
-            for tag, attrs in parser.elements
-            if "data-qa-tab" in attrs
-        ]
-        self.assertEqual(
-            {attrs.get("data-qa-tab") for _, attrs in qa_tabs},
-            {"starter", "three_day", "upper_lower"},
+        tab_groups = (
+            ("QA", "data-qa-tab", "data-qa-panel", {"starter", "three_day", "upper_lower"}),
+            ("Quickstart", "data-qs-tab", "data-qs-panel", {"cli", "ai"}),
         )
-        qa_panels = [
-            (tag, attrs)
-            for tag, attrs in parser.elements
-            if "data-qa-panel" in attrs
-        ]
-        self.assertEqual(
-            {attrs.get("data-qa-panel") for _, attrs in qa_panels},
-            {"starter", "three_day", "upper_lower"},
-        )
-        for tag, attrs in qa_tabs:
-            self.assertEqual(attrs.get("role"), "tab", f"QA tab <{tag}> missing role='tab'")
-            self.assertIn(attrs.get("aria-selected"), ("true", "false"))
-            controls = attrs.get("aria-controls")
-            self.assertTrue(controls and controls in by_id, f"QA tab missing valid aria-controls={controls}")
-            panel_tag, panel_attrs = by_id[controls]
-            self.assertEqual(panel_attrs.get("role"), "tabpanel", f"<{panel_tag} id='{controls}'> missing role='tabpanel'")
-
-        qs_tabs = [
-            (tag, attrs)
-            for tag, attrs in parser.elements
-            if "data-qs-tab" in attrs
-        ]
-        self.assertEqual(
-            {attrs.get("data-qs-tab") for _, attrs in qs_tabs},
-            {"cli", "ai"},
-        )
-        qs_panels = [
-            (tag, attrs)
-            for tag, attrs in parser.elements
-            if "data-qs-panel" in attrs
-        ]
-        self.assertEqual(
-            {attrs.get("data-qs-panel") for _, attrs in qs_panels},
-            {"cli", "ai"},
-        )
-        for tag, attrs in qs_tabs:
-            self.assertEqual(attrs.get("role"), "tab", f"Quickstart tab <{tag}> missing role='tab'")
-            self.assertIn(attrs.get("aria-selected"), ("true", "false"))
-            controls = attrs.get("aria-controls")
-            self.assertTrue(controls and controls in by_id, f"Quickstart tab missing valid aria-controls={controls}")
-            panel_tag, panel_attrs = by_id[controls]
-            self.assertEqual(panel_attrs.get("role"), "tabpanel", f"<{panel_tag} id='{controls}'> missing role='tabpanel'")
+        for label, tab_attr, panel_attr, expected_keys in tab_groups:
+            tabs = [(tag, attrs) for tag, attrs in parser.elements if tab_attr in attrs]
+            self.assertEqual({attrs.get(tab_attr) for _, attrs in tabs}, expected_keys)
+            panels = [(tag, attrs) for tag, attrs in parser.elements if panel_attr in attrs]
+            self.assertEqual({attrs.get(panel_attr) for _, attrs in panels}, expected_keys)
+            for tag, attrs in tabs:
+                self.assertEqual(
+                    attrs.get("role"),
+                    "tab",
+                    f"{label} tab <{tag}> missing role='tab'",
+                )
+                self.assertIn(attrs.get("aria-selected"), ("true", "false"))
+                controls = attrs.get("aria-controls")
+                self.assertTrue(
+                    controls and controls in by_id,
+                    f"{label} tab missing valid aria-controls={controls}",
+                )
+                assert isinstance(controls, str)
+                panel_tag, panel_attrs = by_id[controls]
+                self.assertEqual(
+                    panel_attrs.get("role"),
+                    "tabpanel",
+                    f"<{panel_tag} id='{controls}'> missing role='tabpanel'",
+                )
 
         copy_buttons = [attrs for _, attrs in parser.elements if "data-copy-target" in attrs]
-        self.assertGreaterEqual(len(copy_buttons), 1, "Expected at least one [data-copy-target] button")
+        self.assertGreaterEqual(
+            len(copy_buttons),
+            1,
+            "Expected at least one [data-copy-target] button",
+        )
         for attrs in copy_buttons:
             target = attrs.get("data-copy-target")
             self.assertTrue(target and target in by_id, f"Invalid data-copy-target='{target}'")

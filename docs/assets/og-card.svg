@@ -3,7 +3,6 @@
   <!-- Canvas background -->
   <rect width="1200" height="630" fill="#F7F9FB"/>
 
-  <!-- Subtle grid dots / geometric framing -->
   <rect x="48" y="48" width="1104" height="534" rx="24" fill="#FFFFFF" stroke="#E4E6E9" stroke-width="2"/>
 
   <!-- Top #267FE8 accent bar inside card -->
@@ -20,8 +19,8 @@
   </g>
 
   <!-- Repo tag -->
-  <rect x="196" y="136" width="244" height="36" rx="18" fill="#EBF4FF"/>
-  <text x="318" y="159" text-anchor="middle" fill="#267FE8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">savvides/hevy-program-generator</text>
+  <rect x="196" y="136" width="292" height="36" rx="18" fill="#EBF4FF"/>
+  <text x="342" y="159" text-anchor="middle" fill="#267FE8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">savvides/hevy-program-generator</text>
 
   <!-- Title & Subtitle -->
   <text x="104" y="276" fill="#191A1B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-1.5">Hevy Program Generator</text>
@@ -32,18 +31,18 @@
 
   <!-- Verified Metric Pills -->
   <g transform="translate(104, 430)">
-    <rect width="230" height="56" rx="28" fill="#F7F9FB" stroke="#E4E6E9" stroke-width="2"/>
+    <rect width="254" height="56" rx="28" fill="#F7F9FB" stroke="#E4E6E9" stroke-width="2"/>
     <circle cx="32" cy="28" r="7" fill="#15803D"/>
     <text x="52" y="35" fill="#191A1B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">0 External Deps</text>
   </g>
 
-  <g transform="translate(358, 430)">
+  <g transform="translate(378, 430)">
     <rect width="232" height="56" rx="28" fill="#F7F9FB" stroke="#E4E6E9" stroke-width="2"/>
     <circle cx="32" cy="28" r="7" fill="#267FE8"/>
     <text x="52" y="35" fill="#191A1B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">451 Templates</text>
   </g>
 
-  <g transform="translate(614, 430)">
+  <g transform="translate(630, 430)">
     <rect width="206" height="56" rx="28" fill="#F7F9FB" stroke="#E4E6E9" stroke-width="2"/>
     <circle cx="32" cy="28" r="7" fill="#267FE8"/>
     <text x="52" y="35" fill="#191A1B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">309 Papers</text>
