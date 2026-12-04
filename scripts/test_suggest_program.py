@@ -34,7 +34,7 @@ class TestSuggestProgram(unittest.TestCase):
 
     def test_omitted_context_is_not_inferred_from_focus(self):
         namespace = {}
-        exec(generate_program_code(days=2, focus="Men 40+ Hypertrophy"), namespace)
+        exec(generate_program_code(days=2, focus="Adults 50+ Hypertrophy"), namespace)
         for field in ("age_years", "sex", "primary_goal"):
             self.assertNotIn(field, namespace["PROGRAM_METADATA"])
 
@@ -85,7 +85,7 @@ class TestSuggestProgram(unittest.TestCase):
                     self.assertFalse(path.parent.exists())
 
     def test_generate_3day_program(self):
-        code = generate_program_code(days=3, time_cap=60, focus="Men 40+ Joint Health")
+        code = generate_program_code(days=3, time_cap=60, focus="General Strength & Conditioning")
         self.assertIn("PROGRAM_METADATA", code)
         self.assertIn("ROUTINES", code)
         self.assertIn("CARDIO_SCHEDULE", code)
@@ -109,7 +109,7 @@ class TestSuggestProgram(unittest.TestCase):
             Path(temp_path).unlink(missing_ok=True)
 
     def test_generate_2day_program(self):
-        code = generate_program_code(days=2, time_cap=60, focus="Men 40+ Joint Health")
+        code = generate_program_code(days=2, time_cap=60, focus="General Strength & Conditioning")
         self.assertIn("PROGRAM_METADATA", code)
         self.assertIn("ROUTINES", code)
         self.assertIn("CARDIO_SCHEDULE", code)
@@ -132,7 +132,7 @@ class TestSuggestProgram(unittest.TestCase):
             Path(temp_path).unlink(missing_ok=True)
 
     def test_generate_4day_program(self):
-        code = generate_program_code(days=4, time_cap=60, focus="Men 40+ Joint Health")
+        code = generate_program_code(days=4, time_cap=60, focus="General Strength & Conditioning")
         self.assertIn("PROGRAM_METADATA", code)
         self.assertIn("ROUTINES", code)
         self.assertIn("CARDIO_SCHEDULE", code)
@@ -173,7 +173,7 @@ class TestSuggestProgram(unittest.TestCase):
                     "--time-cap",
                     "60",
                     "--focus",
-                    "Men 40+ Joint Health",
+                    "General Strength & Conditioning",
                     "--age-years",
                     "65",
                     "--sex",
@@ -309,6 +309,19 @@ class TestGeneratedProgramSafety(unittest.TestCase):
             self.assertEqual(path.read_text(encoding="utf-8"), checked["text"])
             self.assertIn("PROGRAM_METADATA", checked["text"])
             self.assertEqual([p.name for p in Path(directory).iterdir()], ["program.py"])
+
+    def test_cli_defaults_to_general_focus_and_programs_program_py(self):
+        with tempfile.TemporaryDirectory() as directory:
+            tmp_root = Path(directory)
+            out = io.StringIO()
+            with mock.patch.object(suggest_program, "REPO_ROOT", tmp_root), \
+                    contextlib.redirect_stdout(out):
+                rc = suggest_program.main(["--days", "2", "--no-qa"])
+            self.assertEqual(rc, 0)
+            target = tmp_root / "programs" / "program.py"
+            self.assertTrue(target.exists())
+            meta = load_program(str(target))["PROGRAM_METADATA"]
+            self.assertEqual(meta["target_demographic"], "General Strength & Conditioning")
 
 
 if __name__ == "__main__":

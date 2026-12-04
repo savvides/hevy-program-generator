@@ -311,10 +311,13 @@ def _build_4day_split(
     return metadata, routines, cardio
 
 
+DEFAULT_FOCUS = "General Strength & Conditioning"
+
+
 def generate_program_code(
     days: int,
     time_cap: int = 60,
-    focus: str = "Men 40+ Joint Health",
+    focus: str = DEFAULT_FOCUS,
     equipment: str = "all",
     joint_profile: str = "standard",
     tier: str = "intermediate",
@@ -458,8 +461,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--focus",
         type=str,
-        default="Men 40+ Joint Health",
-        help="Lifter demographic and joint health focus (default: 'Men 40+ Joint Health')",
+        default=DEFAULT_FOCUS,
+        help=f"Lifter demographic and joint health focus (default: {DEFAULT_FOCUS!r})",
     )
     parser.add_argument(
         "--age-years", type=int, default=None,
@@ -477,7 +480,7 @@ def main(argv: list[str] | None = None) -> int:
         "--output",
         type=str,
         default=None,
-        help="Path to write the synthesized python program (default: programs/suggested_program.py)",
+        help="Path to write the synthesized python program (default: programs/program.py)",
     )
     parser.add_argument(
         "--no-qa",
@@ -487,7 +490,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
 
-    out_path = Path(args.output) if args.output else REPO_ROOT / "programs" / "suggested_program.py"
+    out_path = Path(args.output) if args.output else REPO_ROOT / "programs" / "program.py"
     print(f"=== Synthesizing {args.days}-Day Program for '{args.focus}' (Cap: {args.time_cap} min, Equip: {args.equipment}) ===")
     try:
         code = generate_program_code(

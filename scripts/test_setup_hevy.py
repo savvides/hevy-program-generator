@@ -19,6 +19,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import build_routines as br
 import fetch_workouts as fw
+from program_fixtures import make_ste_program, write_program_file
 import setup_hevy as sh
 
 SAMPLE_TOKEN = "demo-hevy-token-0123456789"
@@ -92,7 +93,7 @@ class WriteEnvKeyTests(unittest.TestCase):
     def test_updates_existing_env_in_place_and_preserves_other_keys(self):
         env_path = self.root / ".env"
         env_path.write_text(
-            "HEVY_PROGRAM=programs/upper_lower_4x.py\n"
+            "HEVY_PROGRAM=programs/program.py\n"
             "HEVY_API_KEY=old-key\n"
             "CONSENSUS_API_KEY=consensus-val\n",
             encoding="utf-8",
@@ -104,7 +105,7 @@ class WriteEnvKeyTests(unittest.TestCase):
         self.assertEqual(
             lines,
             [
-                "HEVY_PROGRAM=programs/upper_lower_4x.py",
+                "HEVY_PROGRAM=programs/program.py",
                 f"HEVY_API_KEY={SAMPLE_TOKEN}",
                 "CONSENSUS_API_KEY=consensus-val",
             ],
@@ -225,23 +226,26 @@ class ScriptAuthErrorIntegrationTests(unittest.TestCase):
         env = {k: v for k, v in os.environ.items() if k != "HEVY_API_KEY"}
         env["HEVY_API_KEY"] = "your-key-here"
 
-        err = io.StringIO()
-        with patch.object(br, "load_dotenv"), \
-             patch.dict(os.environ, env, clear=True), \
-             contextlib.redirect_stderr(err):
-            rc = br.main(["--skip-qa"])
-        self.assertEqual(rc, 1)
-        self.assertIn(sh.DEVELOPER_SETTINGS_URL, err.getvalue())
-        self.assertIn("setup_hevy.py", err.getvalue())
+        with tempfile.TemporaryDirectory() as directory:
+            program_path = write_program_file(Path(directory) / "program.py", make_ste_program())
 
-        out = io.StringIO()
-        with patch.object(br, "load_dotenv"), \
-             patch.dict(os.environ, env, clear=True), \
-             patch("urllib.request.urlopen", side_effect=AssertionError("dry-run must not send placeholder key")), \
-             contextlib.redirect_stdout(out):
-            rc = br.main(["--skip-qa", "--dry-run"])
-        self.assertEqual(rc, 0)
-        self.assertIn("placeholder", out.getvalue())
+            err = io.StringIO()
+            with patch.object(br, "load_dotenv"), \
+                 patch.dict(os.environ, env, clear=True), \
+                 contextlib.redirect_stderr(err):
+                rc = br.main(["--program", str(program_path), "--skip-qa"])
+            self.assertEqual(rc, 1)
+            self.assertIn(sh.DEVELOPER_SETTINGS_URL, err.getvalue())
+            self.assertIn("setup_hevy.py", err.getvalue())
+
+            out = io.StringIO()
+            with patch.object(br, "load_dotenv"), \
+                 patch.dict(os.environ, env, clear=True), \
+                 patch("urllib.request.urlopen", side_effect=AssertionError("dry-run must not send placeholder key")), \
+                 contextlib.redirect_stdout(out):
+                rc = br.main(["--program", str(program_path), "--skip-qa", "--dry-run"])
+            self.assertEqual(rc, 0)
+            self.assertIn("placeholder", out.getvalue())
 
 
 if __name__ == "__main__":

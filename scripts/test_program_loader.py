@@ -5,9 +5,11 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import program_loader
+from program_fixtures import make_ste_program, write_program_file
 
 
 def _valid_program():
@@ -58,7 +60,7 @@ def _exercise(prog):
 class TestProgramLoader(unittest.TestCase):
 
     def test_optional_context_preserves_unknown_and_reported_values(self):
-        prog = program_loader.load_program("programs/starter_full_body_2x.py")
+        prog = make_ste_program()
         for field in ("age_years", "sex", "primary_goal"):
             prog["PROGRAM_METADATA"].pop(field, None)
         self.assertEqual(program_loader.validate_program_schema(prog), [])
@@ -77,7 +79,7 @@ class TestProgramLoader(unittest.TestCase):
         for field, values in invalid.items():
             for value in values:
                 with self.subTest(field=field, value=value):
-                    prog = program_loader.load_program("programs/starter_full_body_2x.py")
+                    prog = make_ste_program()
                     prog["PROGRAM_METADATA"][field] = value
                     errors = program_loader.validate_program_schema(prog)
                     self.assertTrue(any(field in error for error in errors), errors)
@@ -146,25 +148,36 @@ class TestProgramLoader(unittest.TestCase):
 
     def test_hevy_program_env_valid(self):
         old_env = os.environ.get("HEVY_PROGRAM")
-        try:
-            os.environ["HEVY_PROGRAM"] = "programs/starter_full_body_2x.py"
-            resolved = program_loader.resolve_program_path()
-            self.assertTrue(resolved.exists())
-            self.assertTrue(str(resolved).endswith("starter_full_body_2x.py"))
-        finally:
-            if old_env is not None:
-                os.environ["HEVY_PROGRAM"] = old_env
-            else:
-                os.environ.pop("HEVY_PROGRAM", None)
+        with tempfile.TemporaryDirectory() as directory:
+            fixture_path = write_program_file(Path(directory) / "custom_prog.py", make_ste_program())
+            try:
+                os.environ["HEVY_PROGRAM"] = str(fixture_path)
+                resolved = program_loader.resolve_program_path()
+                self.assertTrue(resolved.exists())
+                self.assertEqual(resolved, fixture_path.resolve())
+            finally:
+                if old_env is not None:
+                    os.environ["HEVY_PROGRAM"] = old_env
+                else:
+                    os.environ.pop("HEVY_PROGRAM", None)
+
+    def test_missing_default_program_raises_actionable_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            fake_loader = Path(directory) / "scripts" / "program_loader.py"
+            fake_loader.parent.mkdir()
+            with mock.patch.object(program_loader, "__file__", str(fake_loader)), \
+                    mock.patch.dict(os.environ, {}, clear=True):
+                with self.assertRaisesRegex(FileNotFoundError, "suggest_program\\.py"):
+                    program_loader.resolve_program_path()
 
     def test_load_dotenv_sets_hevy_program_without_overriding(self):
         old_env = os.environ.pop("HEVY_PROGRAM", None)
         fd, temp_path = tempfile.mkstemp(suffix=".env")
         try:
             with os.fdopen(fd, "w") as f:
-                f.write("# comment\nHEVY_PROGRAM=programs/upper_lower_4x.py\n")
+                f.write("# comment\nHEVY_PROGRAM=programs/program.py\n")
             program_loader._load_dotenv(Path(temp_path))
-            self.assertEqual(os.environ["HEVY_PROGRAM"], "programs/upper_lower_4x.py")
+            self.assertEqual(os.environ["HEVY_PROGRAM"], "programs/program.py")
             os.environ["HEVY_PROGRAM"] = "explicit.py"
             program_loader._load_dotenv(Path(temp_path))
             self.assertEqual(os.environ["HEVY_PROGRAM"], "explicit.py")

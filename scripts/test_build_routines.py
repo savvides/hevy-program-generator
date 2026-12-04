@@ -27,10 +27,18 @@ def _parse_program_path() -> Optional[str]:
             return sys.argv[i + 1]
     return None
 
-PROGRAM_PATH = _parse_program_path()
-ACTIVE_PROG = load_program(PROGRAM_PATH)
-METADATA = ACTIVE_PROG.get("PROGRAM_METADATA", {})
-ROUTINES = ACTIVE_PROG.get("ROUTINES", [])
+PROGRAM_PATH: Optional[str] = None
+ACTIVE_PROG: dict = {}
+METADATA: dict = {}
+ROUTINES: list[dict] = []
+
+
+def _load_active_program(program_path: Optional[str] = None) -> None:
+    global PROGRAM_PATH, ACTIVE_PROG, METADATA, ROUTINES
+    PROGRAM_PATH = program_path
+    ACTIVE_PROG = load_program(PROGRAM_PATH)
+    METADATA = ACTIVE_PROG.get("PROGRAM_METADATA", {})
+    ROUTINES = ACTIVE_PROG.get("ROUTINES", [])
 
 
 def _fake_resolved(routine: dict) -> dict[str, str]:
@@ -438,6 +446,7 @@ def test_duration_templates_emit_duration_seconds():
 
 
 def run() -> int:
+    _load_active_program(_parse_program_path())
     tests = [v for k, v in sorted(globals().items())
              if k.startswith("test_") and callable(v)]
     failed = 0

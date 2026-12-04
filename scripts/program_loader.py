@@ -256,12 +256,12 @@ def resolve_program_path(explicit_path: Optional[str] = None) -> Path:
     if user_prog.exists():
         return user_prog
 
-    # 4. Active program (keep in sync with render_program.DEFAULT_PROGRAM)
-    default_active = repo_root / "programs" / "starter_full_body_2x.py"
-    if default_active.exists():
-        return default_active
-
-    raise FileNotFoundError("No program file found in programs/ directory.")
+    raise FileNotFoundError(
+        "No active program found at programs/program.py. "
+        "Generate one with `python3 scripts/suggest_program.py --days 3` "
+        "(or ask your AI assistant to synthesize programs/program.py), "
+        "pass `--program <path>`, or set `HEVY_PROGRAM`."
+    )
 
 
 def load_program(explicit_path: Optional[str] = None) -> Dict[str, Any]:

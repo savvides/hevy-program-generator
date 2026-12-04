@@ -419,7 +419,7 @@ def find_folder(api_key: str, title: str) -> str | None:
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--program", default=None,
-                        help="Path to training program python file (default: programs/starter_full_body_2x.py)")
+                        help="Path to training program python file (default: HEVY_PROGRAM or programs/program.py)")
     parser.add_argument("--dry-run", action="store_true",
                         help="Print payloads, do not create folder/routines")
     parser.add_argument("--skip-qa", action="store_true",

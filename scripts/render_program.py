@@ -11,7 +11,6 @@ from eval_recovery_interference import cardio_duration_min
 from program_loader import load_program
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_PROGRAM = "programs/starter_full_body_2x.py"
 
 # Fixed plan text. check_writing_standard.py checks these with the program text.
 TIME_NOTE = (
@@ -106,8 +105,8 @@ def render(program: dict) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--program", default=DEFAULT_PROGRAM)
-    parser.add_argument("--output", type=Path, default=ROOT / "docs/program.html")
+    parser.add_argument("--program", default=None)
+    parser.add_argument("--output", type=Path, default=ROOT / "programs/program.html")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     expected = render(load_program(args.program))
@@ -117,6 +116,7 @@ def main() -> int:
             return 1
         print("PASS: readable plan matches program and timing model")
     else:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(expected)
         print(f"Rendered {args.output}")
     return 0
