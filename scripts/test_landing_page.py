@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import re
+import shutil
+import subprocess
 import sys
 import unittest
 import xml.etree.ElementTree as ET
@@ -26,7 +29,6 @@ import check_privacy_leaks  # noqa: E402
 import estimate_session_time  # noqa: E402
 import program_loader  # noqa: E402
 
-DEFERRED_LOCAL_ASSETS = {"landing.js"}
 PROGRAM_FILES = (
     "programs/starter_full_body_2x.py",
     "programs/three_day_split_3x.py",
@@ -185,15 +187,19 @@ class LandingHtmlStructureTests(unittest.TestCase):
                 if not clean:
                     continue
                 local_targets.append(clean)
-                if clean in DEFERRED_LOCAL_ASSETS:
-                    continue
                 resolved = (DOCS_DIR / clean).resolve()
                 self.assertTrue(
                     resolved.is_file(),
                     f"Broken relative asset reference '{val}' (resolved to {resolved})",
                 )
 
-        for expected in ("assets/favicon.svg", "assets/og-card.svg", "program.html"):
+        for expected in (
+            "assets/favicon.svg",
+            "assets/og-card.svg",
+            "landing.css",
+            "landing.js",
+            "program.html",
+        ):
             self.assertIn(expected, local_targets, f"Expected reference to ./{expected}")
 
     def test_interactive_tabs_and_copy_targets_aria_contract(self) -> None:
@@ -350,6 +356,53 @@ class LandingCssDesignSystemTests(unittest.TestCase):
 
         leaks = check_privacy_leaks.run_checks([str(LANDING_CSS_PATH)])
         self.assertEqual(leaks, [], f"Privacy leak checks flagged docs/landing.css: {leaks}")
+
+
+class LandingJsBehaviorAndSafetyTests(unittest.TestCase):
+    """Verify landing.js existence, syntax, DOM safety, and privacy invariants."""
+
+    def test_landing_js_exists_and_safe(self) -> None:
+        self.assertTrue(LANDING_JS_PATH.is_file(), f"Missing script: {LANDING_JS_PATH}")
+        js = LANDING_JS_PATH.read_text(encoding="utf-8")
+
+        self.assertIn("'use strict'", js)
+        self.assertNotIn("eval(", js)
+        self.assertIsNone(
+            re.search(r"innerHTML\s*=", js),
+            "Unsafe innerHTML assignment is forbidden in docs/landing.js",
+        )
+
+        for hook in (
+            "data-qa-tab",
+            "data-qa-panel",
+            "data-qs-tab",
+            "data-qs-panel",
+            "data-copy-target",
+            "nav-toggle",
+            "nav-menu",
+            "is-open",
+            "aria-expanded",
+            "aria-selected",
+            "aria-live",
+        ):
+            self.assertIn(hook, js, f"Expected DOM/ARIA hook '{hook}' in docs/landing.js")
+
+        node_bin = shutil.which("node")
+        if node_bin:
+            proc = subprocess.run(
+                [node_bin, "--check", str(LANDING_JS_PATH)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(
+                proc.returncode,
+                0,
+                f"node --check failed:\n{proc.stdout}\n{proc.stderr}",
+            )
+
+        leaks = check_privacy_leaks.run_checks([str(LANDING_JS_PATH)])
+        self.assertEqual(leaks, [], f"Privacy leak checks flagged docs/landing.js: {leaks}")
 
 
 if __name__ == "__main__":
