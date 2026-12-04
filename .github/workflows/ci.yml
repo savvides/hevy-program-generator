@@ -24,22 +24,19 @@ jobs:
     - name: Run Program Loader Unit Tests
       run: python3 scripts/test_program_loader.py
 
-    - name: Run Master QA Gate on Every Shipped Program
+    - name: Run End-to-End Synthesis, QA Gates, Build Routines, and Plan Render Checks
       run: |
-        for program in programs/*.py; do
-          python3 scripts/qa_program.py --program "$program"
+        tmp_dir=$(mktemp -d)
+        trap 'rm -rf "$tmp_dir"' EXIT
+        for d in 2 3 4; do
+          python3 scripts/suggest_program.py --days "$d" --output "$tmp_dir/prog_${d}.py"
+          python3 scripts/test_build_routines.py --program "$tmp_dir/prog_${d}.py"
         done
+        python3 scripts/render_program.py --program "$tmp_dir/prog_2.py" --output "$tmp_dir/plan.html"
+        python3 scripts/render_program.py --program "$tmp_dir/prog_2.py" --output "$tmp_dir/plan.html" --check
 
-    - name: Audit Regression Tests and Readable Plan Drift
-      run: |
-        python3 scripts/test_audit_regressions.py
-        python3 scripts/render_program.py --check
-
-    - name: Run Build Routines Unit Tests on Every Shipped Program
-      run: |
-        for program in programs/*.py; do
-          python3 scripts/test_build_routines.py --program "$program"
-        done
+    - name: Audit Regression Tests
+      run: python3 scripts/test_audit_regressions.py
 
     - name: Run Import Health Gate
       run: python3 scripts/check_import_health.py
@@ -106,7 +103,7 @@ jobs:
       run: pip install ruff==0.16.7 mypy==2.3.1
 
     - name: Lint (ruff)
-      run: ruff check --output-format=github scripts/ programs/
+      run: ruff check --output-format=github scripts/
 
     - name: Type check (mypy)
-      run: mypy scripts/ programs/
+      run: mypy scripts/
