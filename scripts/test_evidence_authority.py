@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from consensus_client import ConsensusClient
 from eval_evidence_grounding import parse_citation, resolve_citation, eval_program_evidence
+from program_fixtures import make_ste_program, write_program_file
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -95,8 +96,10 @@ class TestAuthority(unittest.TestCase):
             self.load(manifest)
 
     def test_evaluation_fails_closed_on_bad_authority(self):
-        with patch("eval_evidence_grounding.load_authority", side_effect=ValueError("bad manifest authority")):
-            passed, details = eval_program_evidence(str(ROOT / "programs/starter_full_body_2x.py"))
+        with tempfile.TemporaryDirectory() as directory:
+            ste_path = write_program_file(Path(directory) / "ste.py", make_ste_program())
+            with patch("eval_evidence_grounding.load_authority", side_effect=ValueError("bad manifest authority")):
+                passed, details = eval_program_evidence(str(ste_path))
         self.assertFalse(passed)
         self.assertIn("bad manifest authority", details)
 

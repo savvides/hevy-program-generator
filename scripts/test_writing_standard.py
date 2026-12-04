@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_routines as br  # noqa: E402
 import check_writing_standard as cws  # noqa: E402
+from program_fixtures import make_plain_program, make_ste_program, write_program_file  # noqa: E402
 import render_program  # noqa: E402
 
 SAMPLE_STE_PROGRAM = {
@@ -203,15 +204,19 @@ class ProgramGate(unittest.TestCase):
 
     def test_starter_program_declares_and_passes(self):
         out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            code = cws.main(["--program", "programs/starter_full_body_2x.py"])
+        with tempfile.TemporaryDirectory() as directory:
+            ste_path = write_program_file(Path(directory) / "ste.py", make_ste_program())
+            with contextlib.redirect_stdout(out):
+                code = cws.main(["--program", str(ste_path)])
         self.assertEqual(code, 0, out.getvalue())
         self.assertTrue(out.getvalue().startswith("PASS:"), out.getvalue())
 
     def test_program_without_flag_is_skipped(self):
         out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            code = cws.main(["--program", "programs/upper_lower_4x.py"])
+        with tempfile.TemporaryDirectory() as directory:
+            plain_path = write_program_file(Path(directory) / "plain.py", make_plain_program())
+            with contextlib.redirect_stdout(out):
+                code = cws.main(["--program", str(plain_path)])
         self.assertEqual(code, 0)
         self.assertTrue(out.getvalue().startswith("SKIP:"), out.getvalue())
 

@@ -16,10 +16,10 @@ from eval_evidence_grounding import (  # noqa: E402
     resolve_citation,
     split_citations,
 )
+from program_fixtures import make_ste_program, write_program_file  # noqa: E402
+from suggest_program import generate_program_code  # noqa: E402
 
 REPO_ROOT = SCRIPTS_DIR.parent
-STARTER_PROG = str(REPO_ROOT / "programs" / "starter_full_body_2x.py")
-THREE_DAY_PROG = str(REPO_ROOT / "programs" / "three_day_split_3x.py")
 
 
 def _write_mock_program(exercises: list[dict], cardio: list[dict] | None = None) -> str:
@@ -47,12 +47,17 @@ CARDIO_SCHEDULE = {repr(cardio or [])}
 
 class TestEvalEvidenceGrounding(unittest.TestCase):
     def test_starter_program_passes_evidence_gate(self):
-        passed, diag = eval_program_evidence(STARTER_PROG)
-        self.assertTrue(passed, f"Starter program failed evidence gate: {diag}")
+        with tempfile.TemporaryDirectory() as directory:
+            ste_path = write_program_file(Path(directory) / "ste.py", make_ste_program())
+            passed, diag = eval_program_evidence(str(ste_path))
+        self.assertTrue(passed, f"STE fixture failed evidence gate: {diag}")
 
     def test_three_day_program_passes_evidence_gate(self):
-        passed, diag = eval_program_evidence(THREE_DAY_PROG)
-        self.assertTrue(passed, f"Three-day program failed evidence gate: {diag}")
+        with tempfile.TemporaryDirectory() as directory:
+            three_day = Path(directory) / "three_day.py"
+            three_day.write_text(generate_program_code(days=3), encoding="utf-8")
+            passed, diag = eval_program_evidence(str(three_day))
+        self.assertTrue(passed, f"Synthesized 3-day program failed evidence gate: {diag}")
 
     def test_parse_citation_canonical(self):
         parsed = parse_citation("Polito et al. 2021 (RPE 8 submaximal strength)")
@@ -347,7 +352,9 @@ class TestMultiSourceCitations(unittest.TestCase):
         self.assertEqual(parsed["claim"], "polarized model (endurance athletes)")
 
     def test_starter_program_resolves_all_citations(self):
-        passed, diag = eval_program_evidence(str(REPO_ROOT / "programs" / "starter_full_body_2x.py"))
+        with tempfile.TemporaryDirectory() as directory:
+            ste_path = write_program_file(Path(directory) / "ste.py", make_ste_program())
+            passed, diag = eval_program_evidence(str(ste_path))
         self.assertTrue(passed, diag)
         for key in ("Grgic et al. 2022", "Currier et al. 2026", "McGill 2010",
                     "Seiler 2010", "Milanović et al. 2015", "Schumann et al. 2022"):

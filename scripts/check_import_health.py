@@ -82,7 +82,7 @@ def main() -> int:
     # A list, not a generator: all() would short-circuit and hide a syntax error
     # in programs/ behind one in scripts/. Report every directory.
     compiled = all(
-        [compileall.compile_dir(str(d), quiet=1, force=True) for d in SOURCE_DIRS]
+        [compileall.compile_dir(str(d), quiet=1, force=True) for d in SOURCE_DIRS if d.is_dir()]
     )
     if not compiled:
         print("  Import health: a module failed to compile — see the error above.")

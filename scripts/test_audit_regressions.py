@@ -21,6 +21,7 @@ import check_cache_schema
 import fetch_workouts
 import install_hooks
 import qa_program
+from program_fixtures import make_plain_program, make_ste_program, write_program_file
 from program_loader import load_program, validate_program_schema
 from suggest_program import generate_program_code
 from track_deficit import calculate_targets, evaluate_progress
@@ -36,13 +37,12 @@ from eval_program_volume import compute_volume, main as volume_main
 
 class TestAuditRegressions(unittest.TestCase):
     def test_volume_reports_unknown_context_without_title_inference(self):
-        prog = load_program("programs/starter_full_body_2x.py")
-        prog["PROGRAM_METADATA"]["title"] = "Men 40+ Hypertrophy"
+        prog = make_ste_program()
+        prog["PROGRAM_METADATA"]["title"] = "Adults 50+ Hypertrophy"
         for field in ("age_years", "sex", "primary_goal"):
             prog["PROGRAM_METADATA"].pop(field, None)
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "program.py"
-            path.write_text("\n".join(f"{key} = {value!r}" for key, value in prog.items()))
+            path = write_program_file(Path(directory) / "program.py", prog)
             output = io.StringIO()
             with contextlib.redirect_stdout(output):
                 self.assertEqual(volume_main(["--program", str(path)]), 0)
@@ -51,7 +51,7 @@ class TestAuditRegressions(unittest.TestCase):
         self.assertIn("Primary goal: unknown", output.getvalue())
 
     def test_volume_context_does_not_change_passing_or_failing_gates(self):
-        prog = load_program("programs/starter_full_body_2x.py")
+        prog = make_ste_program()
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "program.py"
             for excessive, expected_rc in ((False, 0), (True, 1)):
@@ -61,7 +61,7 @@ class TestAuditRegressions(unittest.TestCase):
                 for age, sex, goal in ((18, "female", "hypertrophy"), (90, "nonbinary", "aerobic support")):
                     with self.subTest(excessive=excessive, age=age, sex=sex):
                         prog["PROGRAM_METADATA"].update(age_years=age, sex=sex, primary_goal=goal)
-                        path.write_text("\n".join(f"{key} = {value!r}" for key, value in prog.items()))
+                        write_program_file(path, prog)
                         output = io.StringIO()
                         with contextlib.redirect_stdout(output):
                             rc = volume_main(["--program", str(path)])
@@ -146,7 +146,7 @@ class TestAuditRegressions(unittest.TestCase):
             generate_program_code(days=2, equipment="bodyweight", joint_profile="fai_safe", tier="returning")
 
     def test_missing_rpe_and_unknown_weekday_are_schema_errors(self):
-        prog = copy.deepcopy(load_program("programs/starter_full_body_2x.py"))
+        prog = make_ste_program()
         prog["ROUTINES"][1]["day_key"] = "Frday"
         prog["ROUTINES"][0]["exercises"][0].pop("rpe")
         errors = validate_program_schema(prog)
@@ -154,7 +154,7 @@ class TestAuditRegressions(unittest.TestCase):
         self.assertTrue(any("rpe" in e for e in errors))
 
     def test_impossible_interval_duration_is_rejected(self):
-        prog = copy.deepcopy(load_program("programs/starter_full_body_2x.py"))
+        prog = make_ste_program()
         vo2_idx = next(i for i, c in enumerate(prog["CARDIO_SCHEDULE"]) if "vo2" in c["type"].lower())
         prog["CARDIO_SCHEDULE"][vo2_idx]["duration_minutes"] = 5
         self.assertTrue(any("interval" in e for e in validate_program_schema(prog)))
@@ -183,7 +183,7 @@ class TestAuditRegressions(unittest.TestCase):
     def test_malformed_constraint_profile_returns_schema_errors(self):
         for fields in ({"joint_profile": {}, "tier": "intermediate"}, {"joint_profile": "standard"}, {"tier": "intermediate"}):
             with self.subTest(fields=fields):
-                prog = copy.deepcopy(load_program("programs/starter_full_body_2x.py"))
+                prog = make_ste_program()
                 prog["PROGRAM_METADATA"]["constraints"] = {"equipment": ["all"], **fields}
                 self.assertTrue(any("constraints" in error for error in validate_program_schema(prog)))
 
@@ -206,14 +206,14 @@ class TestAuditRegressions(unittest.TestCase):
 
     def test_schema_rejects_boolean_sets_nonfinite_rest_and_invalid_time(self):
         for field, value in (("work_sets", True), ("rest_seconds", float("inf")), ("rpe", float("nan"))):
-            prog = copy.deepcopy(load_program("programs/starter_full_body_2x.py"))
+            prog = make_ste_program()
             prog["ROUTINES"][0]["exercises"][0][field] = value
             self.assertTrue(validate_program_schema(prog), field)
         prog["ROUTINES"][0]["start_time"] = "25:00"
         self.assertTrue(any("start_time" in error for error in validate_program_schema(prog)))
 
     def test_cardio_citation_required(self):
-        prog = copy.deepcopy(load_program("programs/starter_full_body_2x.py"))
+        prog = make_ste_program()
         prog["CARDIO_SCHEDULE"][0].pop("evidence_citation")
         self.assertTrue(any("evidence_citation" in error for error in validate_program_schema(prog)))
 
@@ -233,18 +233,21 @@ class TestAuditRegressions(unittest.TestCase):
             as_routine(logged, planned, templates)
 
     def test_readable_plan_includes_all_sets_and_detects_drift(self):
-        prog = load_program("programs/starter_full_body_2x.py")
+        prog = make_ste_program()
         html = render(prog)
         total_sets = sum(e["work_sets"] for r in prog["ROUTINES"] for e in r["exercises"])
         self.assertIn(f"Total weekly working sets: {total_sets}", html)
-        self.assertIn("Box Squat (Barbell)", html)
+        self.assertIn("Squat (Barbell)", html)
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "program.html"
-            cmd = [sys.executable, "scripts/render_program.py", "--program", "programs/starter_full_body_2x.py", "--output", str(path), "--check"]
-            path.write_text("stale")
-            self.assertEqual(subprocess.run(cmd, capture_output=True).returncode, 1)
-            path.write_text(html)
-            self.assertEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
+            prog_path = write_program_file(Path(directory) / "program.py", prog)
+            nested_out = Path(directory) / "nested" / "dir" / "program.html"
+            check_cmd = [sys.executable, "scripts/render_program.py", "--program", str(prog_path), "--output", str(nested_out), "--check"]
+            self.assertEqual(subprocess.run(check_cmd, capture_output=True).returncode, 1)
+            write_cmd = [sys.executable, "scripts/render_program.py", "--program", str(prog_path), "--output", str(nested_out)]
+            self.assertEqual(subprocess.run(write_cmd, capture_output=True).returncode, 0)
+            self.assertEqual(subprocess.run(check_cmd, capture_output=True).returncode, 0)
+            nested_out.write_text("stale")
+            self.assertEqual(subprocess.run(check_cmd, capture_output=True).returncode, 1)
 
     def test_reviewed_reference_identifiers_and_unproven_scores(self):
         cache = json.loads(br.REPO_ROOT.joinpath("data/consensus_cache.json").read_text())
@@ -254,7 +257,7 @@ class TestAuditRegressions(unittest.TestCase):
         self.assertEqual(papers["Currier et al. 2026"]["consensus_meter"], {})
 
     def test_readable_plan_accepts_legacy_cardio_duration(self):
-        prog = load_program("programs/starter_full_body_2x.py")
+        prog = make_ste_program()
         expected = render(prog)
         for cardio in prog["CARDIO_SCHEDULE"]:
             cardio["duration_min"] = cardio.pop("duration_minutes")
@@ -264,12 +267,14 @@ class TestAuditRegressions(unittest.TestCase):
     def test_dry_run_previews_payloads_without_api_writes(self):
         templates = json.loads(br.CACHE_PATH.read_text())
         output = io.StringIO()
-        with patch.object(br, "fetch_templates", return_value=templates), \
-             patch.object(br, "find_folder", return_value="folder"), \
-             patch.object(br, "fetch_routines", return_value=[]), \
-             patch.object(br, "http_request", side_effect=AssertionError("Unexpected API call")), \
-             contextlib.redirect_stdout(output):
-            rc = br.main(["--program", "programs/starter_full_body_2x.py", "--dry-run", "--skip-qa"])
+        with tempfile.TemporaryDirectory() as directory:
+            prog_path = write_program_file(Path(directory) / "program.py", make_ste_program())
+            with patch.object(br, "fetch_templates", return_value=templates), \
+                 patch.object(br, "find_folder", return_value="folder"), \
+                 patch.object(br, "fetch_routines", return_value=[]), \
+                 patch.object(br, "http_request", side_effect=AssertionError("Unexpected API call")), \
+                 contextlib.redirect_stdout(output):
+                rc = br.main(["--program", str(prog_path), "--dry-run", "--skip-qa"])
         self.assertEqual(rc, 0)
         self.assertIn('"rep_range"', output.getvalue())
         self.assertIn("no API writes", output.getvalue())
@@ -296,18 +301,18 @@ class TestQaGateFailurePaths(unittest.TestCase):
         return next(ln for ln in result.stdout.splitlines() if ln.lstrip().startswith("9. WRITING"))
 
     def test_valid_programs_exit_zero_and_a_skipped_gate_is_not_shown_as_pass(self):
-        starter = self._qa(REPO_ROOT / "programs/starter_full_body_2x.py")
-        self.assertEqual(starter.returncode, 0, starter.stdout)
-        self.assertIn("[ PASS ]", self._gate9_line(starter))
-        three_day = self._qa(REPO_ROOT / "programs/three_day_split_3x.py")
-        self.assertEqual(three_day.returncode, 0, three_day.stdout)
-        upper_lower = self._qa(REPO_ROOT / "programs/upper_lower_4x.py")
-        self.assertEqual(upper_lower.returncode, 0, upper_lower.stdout)
-        self.assertIn("[ SKIP ]", self._gate9_line(upper_lower))  # does not declare the writing standard
+        with tempfile.TemporaryDirectory() as directory:
+            ste = self._qa(_write_program(Path(directory) / "ste.py", make_ste_program()))
+            self.assertEqual(ste.returncode, 0, ste.stdout)
+            self.assertIn("[ PASS ]", self._gate9_line(ste))
+            plain = self._qa(_write_program(Path(directory) / "plain.py", make_plain_program()))
+            self.assertEqual(plain.returncode, 0, plain.stdout)
+            self.assertIn("[ SKIP ]", self._gate9_line(plain))  # does not declare the writing standard
 
     def test_program_that_loads_but_fails_a_gate_exits_nonzero(self):
-        prog = load_program("programs/starter_full_body_2x.py")
-        prog["ROUTINES"][1]["name"] = prog["ROUTINES"][0]["name"]  # two routines, one name
+        prog = make_ste_program()
+        prog["ROUTINES"][0]["name"] = "Full-Body"
+        prog["ROUTINES"][1]["name"] = "Full-Body"  # two routines, one name
         with tempfile.TemporaryDirectory() as directory:
             result = self._qa(_write_program(Path(directory) / "dup.py", prog))
         self.assertNotEqual(result.returncode, 0)
@@ -315,7 +320,7 @@ class TestQaGateFailurePaths(unittest.TestCase):
         self.assertIn("[ FAIL", result.stdout)
 
     def test_program_without_cardio_schedule_is_rejected_not_read_as_no_cardio(self):
-        prog = load_program("programs/starter_full_body_2x.py")
+        prog = make_ste_program()
         del prog["CARDIO_SCHEDULE"]
         with tempfile.TemporaryDirectory() as directory:
             result = self._qa(_write_program(Path(directory) / "no_cardio.py", prog))
@@ -338,7 +343,7 @@ class TestEvaluatorGateFailurePaths(unittest.TestCase):
     """The volume and session-time gates must fail on a bad program and pin their arithmetic."""
 
     def _bench_only_program(self, directory, name="program.py", cap=60):
-        prog = copy.deepcopy(load_program("programs/starter_full_body_2x.py"))
+        prog = make_ste_program()
         routine = prog["ROUTINES"][0]
         bench = next(ex for ex in routine["exercises"] if ex["name"] == "Bench Press (Barbell)")
         prog["ROUTINES"] = [{**routine, "exercises": [{**bench, "work_sets": 3}]}]
@@ -475,7 +480,6 @@ class TestInstallHooks(unittest.TestCase):
 
 
 FAKE_KEY = "fake-hevy-key-for-tests-0000"
-ACTIVE_PROGRAM = "programs/starter_full_body_2x.py"
 
 
 class _FakeHevy:
@@ -556,9 +560,11 @@ class TestHevySyncEndToEnd(unittest.TestCase):
         self.cache.parent.mkdir()
         self.cache.write_bytes(br.CACHE_PATH.read_bytes())
         self.fake = _FakeHevy()
-        self.n_routines = len(load_program(ACTIVE_PROGRAM)["ROUTINES"])
+        self.active_program = _write_program(self.root / "program.py", make_ste_program())
+        self.n_routines = len(load_program(str(self.active_program))["ROUTINES"])
 
-    def _sync(self, *extra, key=FAKE_KEY, program=ACTIVE_PROGRAM):
+    def _sync(self, *extra, key=FAKE_KEY, program=None):
+        program = self.active_program if program is None else program
         env = {k: v for k, v in os.environ.items() if k != "HEVY_API_KEY"}
         if key:
             env["HEVY_API_KEY"] = key
@@ -612,8 +618,8 @@ class TestHevySyncEndToEnd(unittest.TestCase):
         self.assertEqual((len(self.fake.folders), len(self.fake.routines)), counts)
 
     def test_two_routines_with_one_key_abort_before_any_write(self):
-        prog = load_program(ACTIVE_PROGRAM)
-        prog["ROUTINES"][0]["name"] = "Tuesday — AM Upper"
+        prog = load_program(str(self.active_program))
+        prog["ROUTINES"][0].update(name="Tuesday — AM Upper", day_key="Tuesday")
         prog["ROUTINES"][1].update(name="Tuesday — PM Lower", day_key="Tuesday")
         program = _write_program(self.root / "two_tuesdays.py", prog)
         for extra, key in (((), FAKE_KEY), (("--dry-run",), FAKE_KEY), (("--dry-run",), None)):

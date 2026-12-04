@@ -24,8 +24,24 @@ class TestDiscovery(unittest.TestCase):
         found = python_files()
         names = {p.name for p in found}
         self.assertIn("consensus_client.py", names)
-        self.assertIn("three_day_split_3x.py", names)
+        self.assertIn("test_build_routines.py", names)
         self.assertGreater(len(found), 30)
+
+        tbr_path = next(p for p in found if p.name == "test_build_routines.py")
+        ok, detail = check_file(tbr_path)
+        self.assertTrue(ok, detail)
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            scripts_dir = root / "scripts"
+            programs_dir = root / "programs"
+            scripts_dir.mkdir()
+            programs_dir.mkdir()
+            (scripts_dir / "helper.py").write_text("VALUE = 1\n", encoding="utf-8")
+            (programs_dir / "custom.py").write_text("PROGRAM_METADATA = {}\n", encoding="utf-8")
+            with patch.object(check_import_health, "SOURCE_DIRS", (scripts_dir, programs_dir)):
+                temp_names = {p.name for p in python_files()}
+            self.assertEqual(temp_names, {"helper.py", "custom.py"})
 
     def test_every_collected_file_exists(self):
         for path in python_files():

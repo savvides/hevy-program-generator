@@ -1,5 +1,6 @@
 """Recovery policy and cardio accounting regressions."""
 import sys
+import tempfile
 from pathlib import Path
 import unittest
 
@@ -9,6 +10,7 @@ from eval_recovery_interference import (
     check_recovery_spacing, interval_minutes, is_heavy_lower_routine,
 )
 from program_loader import load_program
+from suggest_program import generate_program_code
 
 
 class TestCardioAccounting(unittest.TestCase):
@@ -40,9 +42,20 @@ class TestCardioAccounting(unittest.TestCase):
         self.assertTrue(any("coaching policy" in e for e in errors))
 
     def test_program_schedules_pass(self):
-        for path in Path(__file__).resolve().parent.parent.glob("programs/*.py"):
-            prog = load_program(str(path))
-            self.assertEqual(check_cardio_distribution(prog["CARDIO_SCHEDULE"], prog["PROGRAM_METADATA"].get("primary_goal", ""))[2], [], path.name)
+        with tempfile.TemporaryDirectory() as directory:
+            for days in (2, 3, 4):
+                with self.subTest(days=days):
+                    path = Path(directory) / f"prog_{days}.py"
+                    path.write_text(generate_program_code(days=days), encoding="utf-8")
+                    prog = load_program(str(path))
+                    self.assertEqual(
+                        check_cardio_distribution(
+                            prog["CARDIO_SCHEDULE"],
+                            prog["PROGRAM_METADATA"].get("primary_goal", ""),
+                        )[2],
+                        [],
+                        f"{days}-day schedule",
+                    )
 
     def test_custom_recovery_buffer_is_honored(self):
         routines = [{"name": "Lower", "day_key": "Friday", "exercises": [{"name": "Squat", "compound": True}]}]
