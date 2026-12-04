@@ -18,6 +18,7 @@ ASSETS_DIR = DOCS_DIR / "assets"
 FAVICON_PATH = ASSETS_DIR / "favicon.svg"
 OG_CARD_PATH = ASSETS_DIR / "og-card.svg"
 INDEX_HTML_PATH = DOCS_DIR / "index.html"
+LANDING_CSS_PATH = DOCS_DIR / "landing.css"
 LANDING_JS_PATH = DOCS_DIR / "landing.js"
 
 sys.path.insert(0, str(SCRIPTS_DIR))
@@ -25,7 +26,7 @@ import check_privacy_leaks  # noqa: E402
 import estimate_session_time  # noqa: E402
 import program_loader  # noqa: E402
 
-DEFERRED_LOCAL_ASSETS = {"landing.css", "landing.js"}
+DEFERRED_LOCAL_ASSETS = {"landing.js"}
 PROGRAM_FILES = (
     "programs/starter_full_body_2x.py",
     "programs/three_day_split_3x.py",
@@ -315,6 +316,40 @@ class LandingDataFidelityAndPolicyTests(unittest.TestCase):
 
         leaks = check_privacy_leaks.run_checks([str(INDEX_HTML_PATH)])
         self.assertEqual(leaks, [], f"Privacy leak checks flagged docs/index.html: {leaks}")
+
+
+class LandingCssDesignSystemTests(unittest.TestCase):
+    """Verify design tokens, responsive rules, reduced-motion, and privacy for landing.css."""
+
+    def test_landing_css_tokens_and_invariants(self) -> None:
+        self.assertTrue(LANDING_CSS_PATH.is_file(), f"Missing stylesheet: {LANDING_CSS_PATH}")
+        css = LANDING_CSS_PATH.read_text(encoding="utf-8")
+        lowered = css.lower()
+
+        expected_tokens = {
+            "--bg": "#ffffff",
+            "--surface": "#f7f9fb",
+            "--surface-elevated": "#f2f4f7",
+            "--accent": "#267fe8",
+            "--ink": "#191a1b",
+        }
+        for token, hex_val in expected_tokens.items():
+            self.assertIn(
+                f"{token}: {hex_val}",
+                lowered,
+                f"Missing or mismatched CSS token '{token}: {hex_val}'",
+            )
+
+        self.assertIn("box-sizing: border-box", lowered)
+        self.assertIn("@media (max-width: 1024px)", lowered)
+        self.assertTrue(
+            "@media (max-width: 768px)" in lowered or "@media (max-width: 640px)" in lowered,
+            "Expected mobile @media (max-width: 768px) or (max-width: 640px) rule",
+        )
+        self.assertIn("@media (prefers-reduced-motion: reduce)", lowered)
+
+        leaks = check_privacy_leaks.run_checks([str(LANDING_CSS_PATH)])
+        self.assertEqual(leaks, [], f"Privacy leak checks flagged docs/landing.css: {leaks}")
 
 
 if __name__ == "__main__":
