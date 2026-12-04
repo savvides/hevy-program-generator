@@ -22,7 +22,7 @@ class TestCheckPrivacyLeaks(unittest.TestCase):
     def test_allowed_file_paths(self):
         self.assertEqual(cpl.check_file_path(".env.example"), [])
         self.assertEqual(cpl.check_file_path("data/workouts/.gitkeep"), [])
-        self.assertEqual(cpl.check_file_path("programs/starter_full_body_2x.py"), [])
+        self.assertEqual(cpl.check_file_path("programs/.gitkeep"), [])
         self.assertEqual(cpl.check_file_path("scripts/fetch_workouts.py"), [])
 
     def test_forbidden_workout_files(self):
@@ -40,8 +40,15 @@ class TestCheckPrivacyLeaks(unittest.TestCase):
         self.assertTrue(any("Environment secret file" in e for e in errs_local))
 
     def test_forbidden_custom_program(self):
-        errs_prog = cpl.check_file_path("programs/program.py")
-        self.assertTrue(any("User private program definition" in e for e in errs_prog))
+        for forbidden in (
+            "programs/program.py",
+            "programs/custom.py",
+            "programs/program.html",
+            "docs/program.html",
+        ):
+            with self.subTest(path=forbidden):
+                errs = cpl.check_file_path(forbidden)
+                self.assertTrue(errs, f"Expected privacy error for {forbidden}")
 
     def test_benign_placeholder_allowed(self):
         # Placeholders in documentation or example files must not trigger false positives

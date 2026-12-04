@@ -3,8 +3,10 @@
 .env.*
 !.env.example
 
-# User Custom Program (gitignored for privacy)
-programs/program.py
+# User Custom Programs & Rendered Plans (gitignored for privacy)
+programs/*
+!programs/.gitkeep
+docs/program.html
 
 # Personal Workout Logs
 data/workouts/*

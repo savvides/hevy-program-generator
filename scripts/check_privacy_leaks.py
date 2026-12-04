@@ -23,7 +23,8 @@ FORBIDDEN_FILE_PATTERNS = [
     (re.compile(r"^data/workouts/(?!(\.gitkeep)$).+", re.IGNORECASE), "Personal workout session data (data/workouts/*.json)"),
     # Any depth; the lookahead keeps .env.example allowed without exempting it from the other rules.
     (re.compile(r"(?:^|/)\.env(?!\.example$)(\..+)?$", re.IGNORECASE), "Environment secret file (.env, .env.*) [use .env.example instead]"),
-    (re.compile(r"^programs/program\.py$", re.IGNORECASE), "User private program definition (programs/program.py)"),
+    (re.compile(r"^programs/(?!(\.gitkeep)$).+", re.IGNORECASE), "Personal or local program artifact (programs/*)"),
+    (re.compile(r"^docs/program\.html$", re.IGNORECASE), "Rendered personal HTML plan (docs/program.html)"),
 ]
 
 # Pattern for detecting hardcoded API key assignments
@@ -249,7 +250,7 @@ def main(argv: list[str] | None = None) -> int:
         print("\nRemediation:", file=sys.stderr)
         print("  1. Unstage the sensitive file: git reset HEAD <file>", file=sys.stderr)
         print("  2. Store personal workouts in an external dir (export HEVY_DATA_DIR=~/.hevy)", file=sys.stderr)
-        print("  3. Keep custom routines in gitignored 'programs/program.py'", file=sys.stderr)
+        print("  3. Keep custom routines in gitignored 'programs/' (e.g., 'programs/program.py')", file=sys.stderr)
         print("  4. Keep secrets in gitignored '.env'", file=sys.stderr)
         print("  5. Verify data/consensus_cache.json contains no API keys or tokens", file=sys.stderr)
         print("=" * 80, file=sys.stderr)
