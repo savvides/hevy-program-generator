@@ -57,7 +57,7 @@
           <li><a href="#quickstart">Quickstart</a></li>
         </ul>
         <div class="nav-actions">
-          <a class="nav-link-accent" href="./program.html">View Live Plan</a>
+          <a class="nav-link-accent" href="https://github.com/savvides/hevy-program-generator/blob/main/docs/evidence_base.md" target="_blank" rel="noopener noreferrer">Evidence Base</a>
           <a class="btn btn-primary btn-sm" href="https://github.com/savvides/hevy-program-generator" target="_blank" rel="noopener noreferrer">
             GitHub Repo
           </a>
@@ -81,7 +81,7 @@
           </p>
           <div class="hero-ctas">
             <a class="btn btn-primary" href="#quickstart">Get Started</a>
-            <a class="btn btn-secondary" href="./program.html">Inspect Live Plan</a>
+            <a class="btn btn-secondary" href="#qa-scorecard">Inspect 9 QA Gates</a>
           </div>
           <hr class="hero-divider">
           <ul class="hero-proof" aria-label="Verified repository metrics">
@@ -100,13 +100,13 @@
                 <span class="dot dot-red" aria-hidden="true"></span>
                 <span class="dot dot-amber" aria-hidden="true"></span>
                 <span class="dot dot-green" aria-hidden="true"></span>
-                <span class="window-title">starter_full_body_2x.py — qa_program.py</span>
+                <span class="window-title">programs/program.py — qa_program.py</span>
               </div>
               <pre class="code-block"><code><span class="tok-kw">ROUTINES</span> = [{
   <span class="tok-str">"name"</span>: <span class="tok-str">"Full-Body A — Squat / Bench / Pull"</span>,
   <span class="tok-str">"day_key"</span>: <span class="tok-str">"Tuesday"</span>,
   <span class="tok-str">"exercises"</span>: [{
-    <span class="tok-str">"name"</span>: <span class="tok-str">"Box Squat (Barbell)"</span>,
+    <span class="tok-str">"name"</span>: <span class="tok-str">"Squat (Barbell)"</span>,
     <span class="tok-str">"compound"</span>: <span class="tok-kw">True</span>,
     <span class="tok-str">"warmup_reps"</span>: [<span class="tok-num">5</span>, <span class="tok-num">5</span>, <span class="tok-num">3</span>],
     <span class="tok-str">"work_sets"</span>: <span class="tok-num">3</span>, <span class="tok-str">"reps"</span>: <span class="tok-str">"3-5"</span>, <span class="tok-str">"rpe"</span>: <span class="tok-num">8</span>,
@@ -114,7 +114,7 @@
   }]
 }]
 <span class="tok-dim">$ python3 scripts/qa_program.py</span>
-<span class="tok-pass">[ PASS ]</span> 9/9 gates · 50 min (cap 60 min)</code></pre>
+<span class="tok-pass">[ PASS ]</span> 9/9 gates · 48 min (cap 60 min)</code></pre>
             </div>
 
             <!-- Front Layer: Dark-Bezel iPhone Preview -->
@@ -122,11 +122,11 @@
               <div class="phone-notch" aria-hidden="true"></div>
               <div class="phone-screen">
                 <div class="phone-header">
-                  <span class="phone-eyebrow">TUESDAY · 50 MIN EST.</span>
+                  <span class="phone-eyebrow">TUESDAY · 48 MIN EST.</span>
                   <strong class="phone-title">Full-Body A — Squat / Bench / Pull</strong>
                 </div>
                 <div class="phone-exercise">
-                  <div class="phone-ex-name">Box Squat (Barbell)</div>
+                  <div class="phone-ex-name">Squat (Barbell)</div>
                   <div class="phone-ex-meta">3 work sets · 3–5 reps · RPE 8 · 120s rest</div>
                 </div>
                 <div class="phone-sets">
@@ -209,11 +209,11 @@
             <div class="visual-frame">
               <div class="schema-card">
                 <div class="schema-header">
-                  <span class="schema-file">programs/starter_full_body_2x.py</span>
-                  <span class="schema-badge">0 deps</span>
+                  <span class="schema-file">programs/program.py</span>
+                  <span class="schema-badge">gitignored · 0 deps</span>
                 </div>
                 <pre class="schema-code"><code>PROGRAM_METADATA = {
-  "title": "Full-Body 2x — Strength + Polarized Cardio",
+  "title": "Full-Body 2x — General Strength &amp; Conditioning",
   "session_time_cap_minutes": 60,
   "min_recovery_buffer_hours": 48,
   "writing_standard": "ASD-STE100",
@@ -231,7 +231,7 @@ CARDIO_SCHEDULE = [ ... ] # Zone 2 + VO2 Max 5x3</code></pre>
           <div class="feature-copy">
             <h2>Programs as Executable Python</h2>
             <p class="feature-lead">
-              Every training split is a clean, Git-versioned Python module exporting <code>PROGRAM_METADATA</code>, <code>ROUTINES</code>, and <code>CARDIO_SCHEDULE</code>—synthesized from 8 fundamental movement patterns instead of brittle templates.
+              Every training split lives in your private, gitignored <code>programs/program.py</code> module exporting <code>PROGRAM_METADATA</code>, <code>ROUTINES</code>, and <code>CARDIO_SCHEDULE</code>—synthesized from 8 fundamental movement patterns instead of static templates.
             </p>
             <ul class="checklist">
               <li>
@@ -259,7 +259,7 @@ CARDIO_SCHEDULE = [ ... ] # Zone 2 + VO2 Max 5x3</code></pre>
           <div class="feature-copy">
             <h2>9 Deterministic QA Gates Before Any Sync</h2>
             <p class="feature-lead">
-              <code>scripts/qa_program.py</code> acts as a compiler pre-flight check. Switch between the 3 shipped programs to inspect every gate, weekly work-set count, and session duration against its cap.
+              <code>scripts/qa_program.py</code> acts as a compiler pre-flight check on every program synthesized by <code>suggest_program.py</code>. Switch between 2-, 3-, and 4-day outputs to inspect every gate, weekly work-set count, and session duration against its cap.
             </p>
             <ul class="checklist">
               <li>
@@ -272,7 +272,7 @@ CARDIO_SCHEDULE = [ ... ] # Zone 2 + VO2 Max 5x3</code></pre>
               </li>
               <li>
                 <span class="check-circle" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg></span>
-                <span><strong>Opt-in ASD-STE100 + BLUF:</strong> Gate 9 checks concise gym notes (&le;250 chars) when declared.</span>
+                <span><strong>Opt-in ASD-STE100 + BLUF:</strong> Gate 9 checks concise gym notes (&le;250 chars) when declared (<code>9/9 PASS</code>).</span>
               </li>
             </ul>
             <p class="policy-note">
@@ -283,110 +283,110 @@ CARDIO_SCHEDULE = [ ... ] # Zone 2 + VO2 Max 5x3</code></pre>
           <div class="feature-visual">
             <div class="visual-frame">
               <div class="scorecard-widget">
-                <div class="tab-bar" role="tablist" aria-label="Shipped program QA scorecards">
+                <div class="tab-bar" role="tablist" aria-label="Synthesized program QA scorecards">
                   <button
                     type="button"
-                    id="qa-tab-starter"
+                    id="qa-tab-days-2"
                     class="tab-btn is-active"
                     role="tab"
                     aria-selected="true"
-                    aria-controls="qa-panel-starter"
-                    data-qa-tab="starter"
-                  >Full-Body 2x</button>
+                    aria-controls="qa-panel-days_2"
+                    data-qa-tab="days_2"
+                  >2-Day Full-Body</button>
                   <button
                     type="button"
-                    id="qa-tab-three-day"
+                    id="qa-tab-days-3"
                     class="tab-btn"
                     role="tab"
                     aria-selected="false"
-                    aria-controls="qa-panel-three_day"
-                    data-qa-tab="three_day"
+                    aria-controls="qa-panel-days_3"
+                    data-qa-tab="days_3"
                   >3-Day Split</button>
                   <button
                     type="button"
-                    id="qa-tab-upper-lower"
+                    id="qa-tab-days-4"
                     class="tab-btn"
                     role="tab"
                     aria-selected="false"
-                    aria-controls="qa-panel-upper_lower"
-                    data-qa-tab="upper_lower"
-                  >Upper / Lower 4x</button>
+                    aria-controls="qa-panel-days_4"
+                    data-qa-tab="days_4"
+                  >4-Day Upper / Lower</button>
                 </div>
 
-                <!-- Panel 1: Starter Full-Body 2x -->
+                <!-- Panel 1: Synthesized 2-Day Full-Body -->
                 <div
-                  id="qa-panel-starter"
+                  id="qa-panel-days_2"
                   class="qa-panel"
                   role="tabpanel"
-                  aria-labelledby="qa-tab-starter"
-                  data-qa-panel="starter"
+                  aria-labelledby="qa-tab-days-2"
+                  data-qa-panel="days_2"
                 >
                   <div class="qa-summary-bar">
-                    <span><strong>starter_full_body_2x.py</strong> · 30 work sets/wk · Cap 60 min</span>
-                    <span class="badge-pass">9/9 PASS</span>
-                  </div>
-                  <ul class="gate-list">
-                    <li><span>1. Catalog &amp; Structural Integrity</span><span class="gate-pass">[ PASS ]</span></li>
-                    <li><span>2. Session Duration (&le;60 min: 50 min / 51 min)</span><span class="gate-pass">[ PASS ]</span></li>
-                    <li><span>3. Configured Volume &amp; Frequency</span><span class="gate-pass">[ PASS ]</span></li>
-                    <li><span>4. Configured Scheduling &amp; Cardio</span><span class="gate-pass">[ PASS ]</span></li>
-                    <li><span>5. Configured Heavy-Lift RPE Ceiling</span><span class="gate-pass">[ PASS ]</span></li>
-                    <li><span>6. Citation Resolution (not claim verification)</span><span class="gate-pass">[ PASS ]</span></li>
-                    <li><span>7. Cache Schema Integrity</span><span class="gate-pass">[ PASS ]</span></li>
-                    <li><span>8. Import Health</span><span class="gate-pass">[ PASS ]</span></li>
-                    <li><span>9. Writing Standard (ASD-STE100 + BLUF)</span><span class="gate-pass">[ PASS ]</span></li>
-                  </ul>
-                </div>
-
-                <!-- Panel 2: Three-Day Split 3x -->
-                <div
-                  id="qa-panel-three_day"
-                  class="qa-panel"
-                  role="tabpanel"
-                  aria-labelledby="qa-tab-three-day"
-                  data-qa-panel="three_day"
-                  hidden
-                >
-                  <div class="qa-summary-bar">
-                    <span><strong>three_day_split_3x.py</strong> · 48 work sets/wk · Cap 60 min</span>
+                    <span><strong>suggest_program.py --days 2</strong> · 30 work sets/wk · Cap 60 min</span>
                     <span class="badge-pass">8/9 PASS</span>
                   </div>
                   <ul class="gate-list">
                     <li><span>1. Catalog &amp; Structural Integrity</span><span class="gate-pass">[ PASS ]</span></li>
-                    <li><span>2. Session Duration (&le;60 min: 49 / 45 / 36 min)</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>2. Session Duration (&le;60 min: 48 min / 49 min)</span><span class="gate-pass">[ PASS ]</span></li>
                     <li><span>3. Configured Volume &amp; Frequency</span><span class="gate-pass">[ PASS ]</span></li>
                     <li><span>4. Configured Scheduling &amp; Cardio</span><span class="gate-pass">[ PASS ]</span></li>
                     <li><span>5. Configured Heavy-Lift RPE Ceiling</span><span class="gate-pass">[ PASS ]</span></li>
                     <li><span>6. Citation Resolution (not claim verification)</span><span class="gate-pass">[ PASS ]</span></li>
                     <li><span>7. Cache Schema Integrity</span><span class="gate-pass">[ PASS ]</span></li>
                     <li><span>8. Import Health</span><span class="gate-pass">[ PASS ]</span></li>
-                    <li><span>9. Writing Standard (opt-in not declared)</span><span class="gate-skip">[ SKIP ]</span></li>
+                    <li><span>9. Writing Standard (opt-in ASD-STE100)</span><span class="gate-skip">[ SKIP ]</span></li>
                   </ul>
                 </div>
 
-                <!-- Panel 3: Upper / Lower 4x -->
+                <!-- Panel 2: Synthesized 3-Day Split -->
                 <div
-                  id="qa-panel-upper_lower"
+                  id="qa-panel-days_3"
                   class="qa-panel"
                   role="tabpanel"
-                  aria-labelledby="qa-tab-upper-lower"
-                  data-qa-panel="upper_lower"
+                  aria-labelledby="qa-tab-days-3"
+                  data-qa-panel="days_3"
                   hidden
                 >
                   <div class="qa-summary-bar">
-                    <span><strong>upper_lower_4x.py</strong> · 39 work sets/wk · Cap 50 min</span>
+                    <span><strong>suggest_program.py --days 3</strong> · 36 work sets/wk · Cap 60 min</span>
                     <span class="badge-pass">8/9 PASS</span>
                   </div>
                   <ul class="gate-list">
                     <li><span>1. Catalog &amp; Structural Integrity</span><span class="gate-pass">[ PASS ]</span></li>
-                    <li><span>2. Session Duration (&le;50 min: 37 / 31 / 31 / 30 min)</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>2. Session Duration (&le;60 min: 43 / 43 / 37 min)</span><span class="gate-pass">[ PASS ]</span></li>
                     <li><span>3. Configured Volume &amp; Frequency</span><span class="gate-pass">[ PASS ]</span></li>
                     <li><span>4. Configured Scheduling &amp; Cardio</span><span class="gate-pass">[ PASS ]</span></li>
                     <li><span>5. Configured Heavy-Lift RPE Ceiling</span><span class="gate-pass">[ PASS ]</span></li>
                     <li><span>6. Citation Resolution (not claim verification)</span><span class="gate-pass">[ PASS ]</span></li>
                     <li><span>7. Cache Schema Integrity</span><span class="gate-pass">[ PASS ]</span></li>
                     <li><span>8. Import Health</span><span class="gate-pass">[ PASS ]</span></li>
-                    <li><span>9. Writing Standard (opt-in not declared)</span><span class="gate-skip">[ SKIP ]</span></li>
+                    <li><span>9. Writing Standard (opt-in ASD-STE100)</span><span class="gate-skip">[ SKIP ]</span></li>
+                  </ul>
+                </div>
+
+                <!-- Panel 3: Synthesized 4-Day Upper / Lower -->
+                <div
+                  id="qa-panel-days_4"
+                  class="qa-panel"
+                  role="tabpanel"
+                  aria-labelledby="qa-tab-days-4"
+                  data-qa-panel="days_4"
+                  hidden
+                >
+                  <div class="qa-summary-bar">
+                    <span><strong>suggest_program.py --days 4</strong> · 48 work sets/wk · Cap 60 min</span>
+                    <span class="badge-pass">8/9 PASS</span>
+                  </div>
+                  <ul class="gate-list">
+                    <li><span>1. Catalog &amp; Structural Integrity</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>2. Session Duration (&le;60 min: 37 / 36 / 44 / 42 min)</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>3. Configured Volume &amp; Frequency</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>4. Configured Scheduling &amp; Cardio</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>5. Configured Heavy-Lift RPE Ceiling</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>6. Citation Resolution (not claim verification)</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>7. Cache Schema Integrity</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>8. Import Health</span><span class="gate-pass">[ PASS ]</span></li>
+                    <li><span>9. Writing Standard (opt-in ASD-STE100)</span><span class="gate-skip">[ SKIP ]</span></li>
                   </ul>
                 </div>
               </div>
@@ -406,20 +406,20 @@ CARDIO_SCHEDULE = [ ... ] # Zone 2 + VO2 Max 5x3</code></pre>
                 <div class="time-bar-group">
                   <div class="time-bar-label">
                     <span>Full-Body A (Tue)</span>
-                    <span><strong>50 min</strong> <span class="muted">(40–60 min range)</span></span>
+                    <span><strong>48 min</strong> <span class="muted">(38–57 min range)</span></span>
                   </div>
-                  <div class="time-track" role="img" aria-label="Full-Body A nominal 50 minutes out of 60 minute cap">
-                    <div class="time-fill" style="width: 83.3%;"></div>
+                  <div class="time-track" role="img" aria-label="Full-Body A nominal 48 minutes out of 60 minute cap">
+                    <div class="time-fill" style="width: 80%;"></div>
                     <div class="time-cap-line" aria-hidden="true"></div>
                   </div>
                 </div>
                 <div class="time-bar-group">
                   <div class="time-bar-label">
-                    <span>Full-Body B (Sun)</span>
-                    <span><strong>51 min</strong> <span class="muted">(41–61 min range)</span></span>
+                    <span>Full-Body B (Sat)</span>
+                    <span><strong>49 min</strong> <span class="muted">(39–59 min range)</span></span>
                   </div>
-                  <div class="time-track" role="img" aria-label="Full-Body B nominal 51 minutes out of 60 minute cap">
-                    <div class="time-fill" style="width: 85%;"></div>
+                  <div class="time-track" role="img" aria-label="Full-Body B nominal 49 minutes out of 60 minute cap">
+                    <div class="time-fill" style="width: 81.7%;"></div>
                     <div class="time-cap-line" aria-hidden="true"></div>
                   </div>
                 </div>
@@ -535,7 +535,7 @@ CARDIO_SCHEDULE = [ ... ] # Zone 2 + VO2 Max 5x3</code></pre>
           <div class="feature-copy">
             <h2>Idempotent Hevy Sync &amp; Privacy Guardrails</h2>
             <p class="feature-lead">
-              Preview every routine change with <code>--dry-run</code> before touching your Hevy account. Pull workout history into local gitignored JSON protected by pre-commit secret scanning.
+              Preview every routine change with <code>--dry-run</code> before touching your Hevy account. Keep <code>programs/*</code>, rendered HTML plans, workout logs, and <code>.env</code> secrets strictly local and gitignored with pre-commit secret scanning.
             </p>
             <ul class="checklist">
               <li>
@@ -627,60 +627,60 @@ CARDIO_SCHEDULE = [ ... ] # Zone 2 + VO2 Max 5x3</code></pre>
       </div>
     </section>
 
-    <!-- 7. Shipped Programs Grid -->
+    <!-- 7. Synthesized Splits Grid -->
     <section id="programs" class="programs-section">
       <div class="container">
         <div class="section-head">
-          <h2>Three Ready-to-Run Programs</h2>
+          <h2>Synthesize Any Split On Demand</h2>
           <p class="section-sub">
-            Every shipped program is verified against <code>qa_program.py</code> and <code>estimate_session_time.py</code>.
+            Zero static routines are committed to the repo—<code>scripts/suggest_program.py</code> builds your local <code>programs/program.py</code> from 8 movement patterns and passes <code>qa_program.py</code> pre-flight automatically.
           </p>
         </div>
 
         <div class="program-grid">
           <article class="program-card">
             <div class="program-card-top">
-              <span class="badge-pass">9/9 PASS</span>
+              <span class="badge-pass">8/9 PASS · Gate 9 opt-in</span>
               <span class="program-cap">60 min cap</span>
             </div>
-            <h3>Full-Body 2x — Strength + Polarized Cardio</h3>
-            <p class="program-file"><code>starter_full_body_2x.py</code></p>
+            <h3>Full-Body 2x — General Strength &amp; Conditioning</h3>
+            <p class="program-file"><code>suggest_program.py --days 2</code></p>
             <ul class="program-metrics">
-              <li>Full-Body A: <strong>50 min</strong> (40–60)</li>
-              <li>Full-Body B: <strong>51 min</strong> (41–61)</li>
-              <li>Weekly work sets: <strong>30</strong> · Gate 9 ASD-STE100 + BLUF</li>
+              <li>Tuesday Full-Body A: <strong>48 min</strong> (38–57)</li>
+              <li>Saturday Full-Body B: <strong>49 min</strong> (39–59)</li>
+              <li>Weekly work sets: <strong>30</strong> · Zone 2 + VO2 Max 5x3</li>
             </ul>
-            <a class="program-link" href="./program.html">Inspect rendered HTML plan &rarr;</a>
+            <a class="program-link" href="#quickstart">Generate locally &rarr;</a>
           </article>
 
           <article class="program-card">
             <div class="program-card-top">
-              <span class="badge-pass">8/9 PASS · Gate 9 SKIP</span>
+              <span class="badge-pass">8/9 PASS · Gate 9 opt-in</span>
               <span class="program-cap">60 min cap</span>
             </div>
-            <h3>Three-Day Split 3x — Strength &amp; Polarized Cardio</h3>
-            <p class="program-file"><code>three_day_split_3x.py</code></p>
+            <h3>Evidence-Based 3x — General Strength &amp; Conditioning</h3>
+            <p class="program-file"><code>suggest_program.py --days 3</code></p>
             <ul class="program-metrics">
-              <li>Tuesday Upper: <strong>49 min</strong> (39–59)</li>
-              <li>Friday Anterior Lower: <strong>45 min</strong> (36–54)</li>
-              <li>Sunday Posterior: <strong>36 min</strong> (29–43) · <strong>48</strong> work sets/wk</li>
+              <li>Tuesday Upper: <strong>43 min</strong> (34–52)</li>
+              <li>Friday Anterior Lower: <strong>43 min</strong> (34–51)</li>
+              <li>Sunday Posterior: <strong>37 min</strong> (30–45) · <strong>36</strong> work sets/wk</li>
             </ul>
-            <a class="program-link" href="https://github.com/savvides/hevy-program-generator/blob/main/programs/three_day_split_3x.py" target="_blank" rel="noopener noreferrer">View Python source &rarr;</a>
+            <a class="program-link" href="https://github.com/savvides/hevy-program-generator/blob/main/scripts/suggest_program.py" target="_blank" rel="noopener noreferrer">View synthesizer source &rarr;</a>
           </article>
 
           <article class="program-card">
             <div class="program-card-top">
-              <span class="badge-pass">8/9 PASS · Gate 9 SKIP</span>
-              <span class="program-cap">50 min cap</span>
+              <span class="badge-pass">8/9 PASS · Gate 9 opt-in</span>
+              <span class="program-cap">60 min cap</span>
             </div>
-            <h3>Upper / Lower 4x — Hypertrophy &amp; Aerobic Base</h3>
-            <p class="program-file"><code>upper_lower_4x.py</code></p>
+            <h3>Upper / Lower 4x — General Strength &amp; Conditioning</h3>
+            <p class="program-file"><code>suggest_program.py --days 4</code></p>
             <ul class="program-metrics">
-              <li>Upper A: <strong>37 min</strong> (29–44) · Lower A: <strong>31 min</strong> (25–37)</li>
-              <li>Upper B: <strong>31 min</strong> (25–37) · Lower B: <strong>30 min</strong> (24–36)</li>
-              <li>Weekly work sets: <strong>39</strong></li>
+              <li>Upper A: <strong>37 min</strong> (29–44) · Lower A: <strong>36 min</strong> (29–43)</li>
+              <li>Upper B: <strong>44 min</strong> (35–53) · Lower B: <strong>42 min</strong> (34–50)</li>
+              <li>Weekly work sets: <strong>48</strong> · Polarized cardio</li>
             </ul>
-            <a class="program-link" href="https://github.com/savvides/hevy-program-generator/blob/main/programs/upper_lower_4x.py" target="_blank" rel="noopener noreferrer">View Python source &rarr;</a>
+            <a class="program-link" href="https://github.com/savvides/hevy-program-generator/blob/main/scripts/movement_patterns.py" target="_blank" rel="noopener noreferrer">Explore 8 movement patterns &rarr;</a>
           </article>
         </div>
       </div>
@@ -724,9 +724,10 @@ CARDIO_SCHEDULE = [ ... ] # Zone 2 + VO2 Max 5x3</code></pre>
             <div class="code-box">
               <pre id="copy-cli-cmd"><code>git clone https://github.com/savvides/hevy-program-generator.git
 cd hevy-program-generator
-python3 scripts/qa_program.py --program programs/starter_full_body_2x.py
-python3 scripts/suggest_program.py --days 3 --time-cap 60 --output programs/my_program.py
-python3 scripts/build_routines.py --program programs/starter_full_body_2x.py --dry-run</code></pre>
+python3 scripts/suggest_program.py --days 3 --time-cap 60
+python3 scripts/qa_program.py
+python3 scripts/render_program.py
+python3 scripts/build_routines.py --dry-run</code></pre>
               <button
                 type="button"
                 class="btn btn-secondary btn-sm copy-btn"
@@ -805,7 +806,7 @@ python3 scripts/build_routines.py --program programs/starter_full_body_2x.py --d
           <span class="conversion-eyebrow">Offline Engine · Zero API Keys</span>
           <h3>For Local Synthesis &amp; Validation</h3>
           <p>
-            Synthesize custom splits from 8 movement patterns, run all 9 deterministic QA gates, verify 309 cached citations, and render <code>docs/program.html</code> with zero keys or subscriptions.
+            Synthesize custom splits from 8 movement patterns, run all 9 deterministic QA gates, verify 309 cached citations, and render <code>programs/program.html</code> with zero keys or subscriptions.
           </p>
           <a class="btn btn-secondary" href="https://github.com/savvides/hevy-program-generator" target="_blank" rel="noopener noreferrer">
             Clone on GitHub
@@ -857,11 +858,12 @@ python3 scripts/build_routines.py --program programs/starter_full_body_2x.py --d
         </div>
 
         <div class="footer-col">
-          <h3>Programs</h3>
+          <h3>Synthesize</h3>
           <ul>
-            <li><a href="./program.html">Starter Full-Body 2x</a></li>
-            <li><a href="#programs">Three-Day Split 3x</a></li>
-            <li><a href="#programs">Upper / Lower 4x</a></li>
+            <li><a href="#programs">2 / 3 / 4-Day Splits</a></li>
+            <li><a href="https://github.com/savvides/hevy-program-generator/blob/main/scripts/suggest_program.py" target="_blank" rel="noopener noreferrer">Program Synthesizer</a></li>
+            <li><a href="https://github.com/savvides/hevy-program-generator/blob/main/scripts/movement_patterns.py" target="_blank" rel="noopener noreferrer">Movement Patterns</a></li>
+            <li><a href="https://github.com/savvides/hevy-program-generator/blob/main/scripts/render_program.py" target="_blank" rel="noopener noreferrer">HTML Plan Renderer</a></li>
           </ul>
         </div>
 

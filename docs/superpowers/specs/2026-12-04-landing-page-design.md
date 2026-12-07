@@ -122,3 +122,12 @@ All numbers rendered on the landing page must match the repository's live files:
 1. **Automated Unit & Drift Tests:** `python3 scripts/test_landing_page.py` and `python3 -m unittest discover -s scripts -p "test_*.py"` (all existing 342+ tests + new landing page tests pass).
 2. **Existing Repo Gates:** `qa_program.py` on all 3 programs, `render_program.py --check`, `check_import_health.py`, `check_privacy_leaks.py --all`, and `node --check docs/landing.js`.
 3. **Live Headless Browser Visual & Interactive Audit:** Serve `docs/` locally over `127.0.0.1` and inspect at `1440×900`, `1024×768`, `768×1024`, `390×844`, and `320×844` for zero console/network errors, zero horizontal overflow, above-the-fold hero fit, visual polish, and full interactive tab/copy/drawer functionality.
+
+---
+
+## 7. Revision Note (Post-`95ebde4` Generate-First Update)
+
+Following `95ebde4`..`c51c0d6` on `main` (which removed premade programs and `docs/program.html`, converted `programs/` into a strictly local gitignored workspace, and switched CLI scripts to generate-first defaults):
+- Replaced `./program.html` and deleted `programs/*.py` links across the nav, hero, Section 7, and footer with `docs/evidence_base.md`, `#qa-scorecard`, `#quickstart`, and `scripts/*.py` links.
+- Reframed Hero, Feature 4a, Feature 4b (`days_2`, `days_3`, `days_4` tabs), Feature 4c (`48 min` / `49 min`), Feature 4e, Section 7 (*Synthesize Any Split On Demand*), Section 8 (CLI quickstart), and Section 9 (`programs/program.html`) around live 2-, 3-, and 4-day `suggest_program.py` outputs (`48/49`, `43/43/37`, `37/36/44/42 min`; `30`, `36`, `48` work sets/wk; Gates 1–8 `PASS`, Gate 9 opt-in `SKIP`) and neutral lifts (`Squat (Barbell)`).
+- Upgraded `scripts/test_landing_page.py` to synthesize live 2/3/4-day splits into a temporary directory via `suggest_program.py` and reject any stale premade program references across `docs/` landing assets.

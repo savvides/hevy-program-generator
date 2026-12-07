@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -29,10 +30,15 @@ import check_privacy_leaks  # noqa: E402
 import estimate_session_time  # noqa: E402
 import program_loader  # noqa: E402
 
-PROGRAM_FILES = (
-    "programs/starter_full_body_2x.py",
-    "programs/three_day_split_3x.py",
-    "programs/upper_lower_4x.py",
+SYNTHESIS_DAY_COUNTS = (2, 3, 4)
+FORBIDDEN_PREMADE_TERMS = (
+    "starter_full_body_2x",
+    "three_day_split_3x",
+    "upper_lower_4x",
+    "docs/program.html",
+    "./program.html",
+    "Men 40+",
+    "Box Squat",
 )
 
 
@@ -205,7 +211,6 @@ class LandingHtmlStructureTests(unittest.TestCase):
             "assets/og-card.svg",
             "landing.css",
             "landing.js",
-            "program.html",
         ):
             self.assertIn(expected, local_targets, f"Expected reference to ./{expected}")
 
@@ -220,7 +225,7 @@ class LandingHtmlStructureTests(unittest.TestCase):
                 by_id[elem_id] = (tag, attrs)
 
         tab_groups = (
-            ("QA", "data-qa-tab", "data-qa-panel", {"starter", "three_day", "upper_lower"}),
+            ("QA", "data-qa-tab", "data-qa-panel", {"days_2", "days_3", "days_4"}),
             ("Quickstart", "data-qs-tab", "data-qs-panel", {"cli", "ai"}),
         )
         for label, tab_attr, panel_attr, expected_keys in tab_groups:
@@ -260,9 +265,9 @@ class LandingHtmlStructureTests(unittest.TestCase):
 
 
 class LandingDataFidelityAndPolicyTests(unittest.TestCase):
-    """Verify anti-drift repository counts, session timings, disclosures, and privacy."""
+    """Verify live synthesis counts, session timings, no premade drift, and disclosures."""
 
-    def test_live_counts_programs_and_session_durations_present(self) -> None:
+    def test_live_counts_synthesis_and_session_durations_present(self) -> None:
         self.assertTrue(INDEX_HTML_PATH.is_file(), f"Missing landing page: {INDEX_HTML_PATH}")
         html_raw = INDEX_HTML_PATH.read_text(encoding="utf-8")
         combined = html_raw
@@ -273,26 +278,58 @@ class LandingDataFidelityAndPolicyTests(unittest.TestCase):
         cache = json.loads((DATA_DIR / "consensus_cache.json").read_text(encoding="utf-8"))
         authority = json.loads((DATA_DIR / "evidence_authority.json").read_text(encoding="utf-8"))
 
-        template_count = len(templates)
-        paper_count = len(cache["papers"])
-        primary_count = len(authority["primary"])
-        supplement_count = len(authority["supplemental"])
+        self.assertIn(str(len(templates)), combined)
+        self.assertIn(str(len(cache["papers"])), combined)
+        self.assertIn(str(len(authority["primary"])), combined)
+        self.assertIn(str(len(authority["supplemental"])), combined)
 
-        self.assertIn(str(template_count), combined)
-        self.assertIn(str(paper_count), combined)
-        self.assertIn(str(primary_count), combined)
-        self.assertIn(str(supplement_count), combined)
+        suggest_script = str(SCRIPTS_DIR / "suggest_program.py")
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            for days in SYNTHESIS_DAY_COUNTS:
+                out_path = Path(tmp_dir) / f"prog_{days}.py"
+                proc = subprocess.run(
+                    [sys.executable, suggest_script, "--days", str(days), "--output", str(out_path)],
+                    cwd=str(REPO_ROOT),
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(
+                    proc.returncode,
+                    0,
+                    f"suggest_program.py --days {days} failed:\n{proc.stdout}\n{proc.stderr}",
+                )
+                prog = program_loader.load_program(str(out_path))
+                total_sets = sum(
+                    ex["work_sets"] for r in prog["ROUTINES"] for ex in r["exercises"]
+                )
+                self.assertIn(f"--days {days}", combined)
+                self.assertIn(str(total_sets), combined)
+                for routine in prog["ROUTINES"]:
+                    mins = round(estimate_session_time.routine_seconds(routine) / 60)
+                    self.assertIn(
+                        f"{mins} min",
+                        combined,
+                        f"Missing nominal duration '{mins} min' for --days {days} / "
+                        f"{routine['name']}",
+                    )
 
-        for rel_prog in PROGRAM_FILES:
-            filename = Path(rel_prog).name
-            self.assertIn(filename, combined, f"Missing shipped program filename: {filename}")
-            prog = program_loader.load_program(str(REPO_ROOT / rel_prog))
-            for routine in prog["ROUTINES"]:
-                mins = round(estimate_session_time.routine_seconds(routine) / 60)
-                self.assertIn(
-                    f"{mins} min",
-                    combined,
-                    f"Missing nominal duration '{mins} min' for {filename} / {routine['name']}",
+    def test_no_stale_premade_program_references_in_landing_assets(self) -> None:
+        asset_paths = (
+            INDEX_HTML_PATH,
+            LANDING_CSS_PATH,
+            LANDING_JS_PATH,
+            FAVICON_PATH,
+            OG_CARD_PATH,
+        )
+        for path in asset_paths:
+            self.assertTrue(path.is_file(), f"Missing landing asset: {path}")
+            content = path.read_text(encoding="utf-8")
+            for forbidden in FORBIDDEN_PREMADE_TERMS:
+                self.assertNotIn(
+                    forbidden,
+                    content,
+                    f"Stale premade reference '{forbidden}' found in {path}",
                 )
 
     def test_policy_disclosures_and_privacy_leaks(self) -> None:
