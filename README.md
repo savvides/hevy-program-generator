@@ -1,12 +1,15 @@
 # Hevy Program Generator (`hevy-program-generator`)
 
 [![CI: QA & Verification Gate](https://github.com/savvides/hevy-program-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/savvides/hevy-program-generator/actions/workflows/ci.yml)
+[![GitHub Pages](https://img.shields.io/badge/site-GitHub%20Pages-0070f3.svg)](https://savvides.github.io/hevy-program-generator/)
 [![Release](https://img.shields.io/github/v/release/savvides/hevy-program-generator)](https://github.com/savvides/hevy-program-generator/releases)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20external-brightgreen.svg)](https://docs.python.org/3/library/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Evidence Reference](https://img.shields.io/badge/evidence-Exercise%20Physiology-orange.svg)](docs/evidence_base.md)
 [![Nutrition Reference](https://img.shields.io/badge/nutrition-Bioenergetics%20Evidence-green.svg)](docs/nutrition_evidence_base.md)
+
+**Live Landing Page:** [https://savvides.github.io/hevy-program-generator/](https://savvides.github.io/hevy-program-generator/)
 
 **Hevy Program Generator** (`hevy-program-generator`) is an open-source, evidence-grounded training & nutrition engine that treats exercise science, nutritional bioenergetics, and Hevy training programs as **executable, test-driven software**.
 
